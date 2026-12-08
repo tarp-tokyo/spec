@@ -6,15 +6,15 @@
 | 項目 / Field | 内容 / Value |
 |---|---|
 | 文書ID / Document ID | TARP-MEMO-TD-001 |
-| 版 / Version | 1.1 — 防衛公開 / Defensive publication |
+| 版 / Version | 1.2 — 防衛公開 / Defensive publication |
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 16:24:35 JST（commit 8c417eb）。第13節 / See Section 13 |
+| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). See Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
-| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1); Embodiment F proposed |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2); Embodiment F proposed |
 
 ## 1. 目的・範囲 / Purpose and scope
 
@@ -28,14 +28,14 @@
 
 ## 2. 由来と状態区分 / Provenance and status categories
 
-**日本語：** 本版は「TARP Memo 技術仕様書」0.12.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+**日本語：** 本版は「TARP Memo 技術仕様書」0.13.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
 
-**English:** This edition is based on the "TARP Memo Technical Specification" 0.12.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.13.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
 
 | 状態 / Status | 内容 / Content |
 |---|---|
-| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction), D (device sync), E (zoom, minimap, backgrounds) |
-| 提案実施形態 / Proposed embodiments | 実施形態F（相手に見える既読・即時の合図・プッシュ通知・古い追記の読み込み）/ Embodiment F (read receipts visible to others, immediate hints, push notifications, loading older notes) |
+| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others), D (device sync), E (zoom, minimap, backgrounds) |
+| 提案実施形態 / Proposed embodiments | 実施形態F（即時の合図・プッシュ通知・古い追記の読み込み）/ Embodiment F (immediate hints, push notifications, loading older notes) |
 
 ## 3. 技術分野・課題・概要 / Technical field, problems, and abstract
 
@@ -211,6 +211,26 @@
 6. The device shows a retracted note as "message retracted", removes its reactions, does not count it as unread, and leaves it out of the write-back when sharing ends. Before retracting, it tells the user the message may already have been read and asks for confirmation.
 7. Unsent reactions and retractions are saved in an outbox inside the shared card (not lost while offline). The display is built by layering pending operations over the received state. Only the last pending reaction for the same note and emoji is kept. Device sync combines both devices' outboxes, and the server applies each ID once. Retracting one's own note that has not yet been sent removes it without sending.
 
+### 8.5 相手に見える既読 / Read receipts visible to others
+
+**日本語：**
+
+1. 各メンバーは、8.2のメンバーレコード（表示名と公開鍵を内容鍵で暗号化したもの）に「読んだ最後の追記の版」を入れて送る。サーバーに見えるのはメンバーレコードが更新された時刻と大きさだけで、どこまで読んだかは見えない。メンバーレコードは、トークンから決まる本人しか書き換えられない（8.2）。
+2. 送る位置は、8.3の手元の既読の位置と、自分が送った最後の追記の版の大きい方とする。返事を送った人は、それより前を読んだものとみなし、相手に「未読」と出さない。一方、手元の未読の判定には自分が送ったことを使わない（行き違いで届いた他人の追記の未読を消さないため）。
+3. 端末は、最後に送ったメンバーレコードの内容（名前・公開鍵・知らせた位置）の目印を持ち、目印が変わったときだけ送り直す。既読にしてから送るまでには短い遅延を置き、確認の間隔より短くは送らない。
+4. 受け取った端末は、自分の最後の追記（送信済みで、取り消していないもの）の版以上まで読んだ他のメンバーを数え、その追記の下に、相手が一人なら「既読」、二人以上なら「既読 n」と表示し、名前の一覧を補助表示にする。メンバーレコードを送っていない人は数えない。
+5. 利用者は「既読を相手に知らせる」をプロフィール単位で切り替えられる（端末間同期で運ぶ）。オフにすると位置を含めずにメンバーレコードを送り直す。オフでも他のメンバーの既読は見られる。
+6. 同じ人の複数の端末は同じメンバーとして扱われる。手元の既読の位置は端末間同期で大きい方にそろうため、知らせる位置もそろう。
+
+**English:**
+
+1. Each member puts "the revision of the last note read" into the member record of 8.2 (display name and public key encrypted with the content key). The server sees only when and how large the member record was updated, not how far the member has read. Only the member determined by the token can rewrite its member record (8.2).
+2. The position sent is the larger of the local read position of 8.3 and the revision of the member's own last sent note. A member who replies is treated as having read everything before the reply, so others do not see it as unread. The local unread calculation, however, does not use one's own sending (so notes from others that crossed in transit stay unread).
+3. The device keeps a mark of the content of the last member record it sent (name, public key, position) and resends only when the mark changes. Sending follows a short delay after marking read and is never more frequent than the check interval.
+4. A receiving device counts the other members who have read up to at least the revision of its own last note (sent and not retracted), and shows below that note "read" if there is one other member, or "read n" for two or more, with the list of names as supplementary display. Members who have not sent a member record are not counted.
+5. Users can switch "let others see when I have read" per profile (carried by device sync). When off, the member record is resent without the position. Others' receipts remain visible when it is off.
+6. The same person's multiple devices are treated as the same member. Because the local read position converges to the larger value through device sync, the position sent converges too.
+
 ## 9. 実施形態D：アカウント不要の端末間同期（実装） / Embodiment D: account-less device sync (implemented)
 
 ### 9.1 鍵とレコード / Keys and records
@@ -273,17 +293,15 @@
 
 **日本語：**
 
-1. **相手に見える既読**：メンバーレコードに「読んだ最後の版」を入れて送る。送らない設定を持ち、送らない人も他人の既読は見られる。
-2. **即時の合図**：サーバーから「共有IDと版」だけを流し続ける接続を張り、合図を受けたら通常の差分取得を行う。暗号の仕組みは変えない。接続できない間は短い間隔の確認に戻る。
-3. **プッシュ通知**：利用者が付箋ごとに有効にし、サーバーは共有IDと版だけの合図を送る。端末の Service Worker が端末内の鍵で暗号文を取得・復号して、名前と本文の冒頭を表示する。本文を出さない設定も持つ。運営者とプッシュの配送業者に本文は渡らない。
-4. **古い追記の読み込み**：初回の取り込みで省いた古い追記を、版の範囲を指定して段階的に読み込む。
+1. **即時の合図**：サーバーから「共有IDと版」だけを流し続ける接続を張り、合図を受けたら通常の差分取得を行う。暗号の仕組みは変えない。接続できない間は短い間隔の確認に戻る。
+2. **プッシュ通知**：利用者が付箋ごとに有効にし、サーバーは共有IDと版だけの合図を送る。端末の Service Worker が端末内の鍵で暗号文を取得・復号して、名前と本文の冒頭を表示する。本文を出さない設定も持つ。運営者とプッシュの配送業者に本文は渡らない。
+3. **古い追記の読み込み**：初回の取り込みで省いた古い追記を、版の範囲を指定して段階的に読み込む。
 
 **English:**
 
-1. **Read receipts visible to others**: the member record carries "the last revision read". A setting disables sending; those who disable it can still see others' receipts.
-2. **Immediate hints**: a long-lived connection from the server streams only "share ID and revision"; on a hint the device performs the normal difference fetch. The encryption scheme is unchanged. While the connection is unavailable, the device falls back to short-interval checks.
-3. **Push notifications**: enabled per note by the user; the server sends only a share-ID-and-revision hint. The device's Service Worker fetches and decrypts the ciphertext with on-device keys and shows the name and the start of the text, with a setting to hide the text. Neither the operator nor the push delivery provider receives the text.
-4. **Loading older notes**: older notes omitted from the first fetch are loaded step by step by revision range.
+1. **Immediate hints**: a long-lived connection from the server streams only "share ID and revision"; on a hint the device performs the normal difference fetch. The encryption scheme is unchanged. While the connection is unavailable, the device falls back to short-interval checks.
+2. **Push notifications**: enabled per note by the user; the server sends only a share-ID-and-revision hint. The device's Service Worker fetches and decrypts the ciphertext with on-device keys and shows the name and the start of the text, with a setting to hide the text. Neither the operator nor the push delivery provider receives the text.
+3. **Loading older notes**: older notes omitted from the first fetch are loaded step by step by revision range.
 
 ## 12. 検証 / Verification
 
@@ -293,6 +311,7 @@
 - チャット：三人のやり取りが全員に同じ名前・順番で届くこと、作成者の名義をかたった追記と署名と異なる本文の追記が「確認できない送信者」になること、署名のない古い追記が区分で表示されること、DBに名前と本文の平文が残らないこと、初回の取り込みの件数の上限。
 - 未読：既読の位置より新しい他人の追記だけを数えること、自分の追記と送信待ちを数えないこと、端末間同期で既読の位置が大きい方になること、画面に表示すると既読になりタイトル・バッジ・縮図の点が消えること、付箋が画面外のときだけ通知が出ること。
 - リアクションと取り消し（v1.1）：リアクションが全員に同じ数で届き付け外しできること、他人の名義のリアクションと署名の後で書き換えたリアクションが表示されないこと、取り消すとDBの暗号文が消え全員の表示から本文とリアクションが消えること、他人の追記は取り消せず送信待ちから捨てられること、古いクライアントに取り消した追記が返らないこと、二台から送った同じリアクションが一回だけ記録されること。
+- 相手に見える既読（v1.2）：読んだ位置がメンバーレコードで相手に届くこと、位置が変わらなければ送り直さないこと、返事を送るとそれより前を読んだと知らせること、知らせない設定では位置を送らず相手の既読は見られること、ブラウザ二つで相手が読むと自分の最後の追記の下に「既読」が出ること。
 - 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
 
 **English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
@@ -301,13 +320,14 @@
 - Chat: three members' messages reach everyone with the same names and order; notes claiming the creator's identity and notes whose text differs from the signed text are shown as from an "unverifiable sender"; unsigned old notes are shown by category; no plaintext names or texts in the database; the cap on the first fetch.
 - Unread: only others' notes newer than the read position are counted; own and pending notes are not; device sync takes the larger read position; displaying the note marks it read and clears the title, badge, and minimap dot; notifications appear only when the note is off screen.
 - Reactions and retraction (v1.1): reactions reach everyone with the same counts and can be added and removed; reactions claiming another member and reactions altered after signing are not shown; retracting deletes the ciphertext in the database and removes the text and reactions from everyone's display; others' notes cannot be retracted and such operations are dropped from the outbox; older clients do not receive retracted notes; the same reaction sent from two devices is recorded once.
+- Read receipts visible to others (v1.2): the read position reaches others through the member record; it is not resent when unchanged; replying reports everything before the reply as read; with the setting off the position is not sent while others' receipts remain visible; in two browsers, "read" appears below one's last note when the other member reads it.
 - Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
 
 ## 13. 限界と公開記録 / Limitations and publication record
 
-**日本語：** ウェブアプリの端末間暗号化は、配信されるJavaScriptが正しいことを前提とする。共有リンクは内容鍵そのものを含み、リンクを持つ人は読める。共有をやめても、参加者の端末に残る内容と鍵は消せない。内容鍵は共有の間変わらず、前方秘匿性はない。サーバーには接続元のIPアドレス、ID、暗号文の大きさ・件数・時刻が見える。端末内の保存は暗号化しない。表示名は本人確認ではなく、署名が示すのは同じ鍵の持ち主が書いたことである。取り消しは、すでに読んだ人の端末や画面に残った内容を消せない。取り消しの印には署名がなく、サーバーは追記を取り消したように見せかけられるが、サーバーはもともと追記を届けないこともできるため、新しい弱さではない。
+**日本語：** ウェブアプリの端末間暗号化は、配信されるJavaScriptが正しいことを前提とする。共有リンクは内容鍵そのものを含み、リンクを持つ人は読める。共有をやめても、参加者の端末に残る内容と鍵は消せない。内容鍵は共有の間変わらず、前方秘匿性はない。サーバーには接続元のIPアドレス、ID、暗号文の大きさ・件数・時刻が見える。端末内の保存は暗号化しない。表示名は本人確認ではなく、署名が示すのは同じ鍵の持ち主が書いたことである。取り消しは、すでに読んだ人の端末や画面に残った内容を消せない。既読は、相手の端末がその追記を画面に表示したこと（または返事を送ったこと）を示すだけで、内容を理解したことは示さない。既読を知らせない設定でも、メンバーレコードの更新や追記の送信の時刻はサーバーに見える。取り消しの印には署名がなく、サーバーは追記を取り消したように見せかけられるが、サーバーはもともと追記を届けないこともできるため、新しい弱さではない。
 
-**English:** End-to-end encryption in a web application assumes the delivered JavaScript is correct. A share link contains the content key itself, so anyone holding it can read. Ending a share cannot erase content and keys remaining on participants' devices. The content key does not change during a share, so there is no forward secrecy. The server can see client IP addresses, IDs, and the size, count, and timing of ciphertexts. On-device storage is not encrypted. Display names are not identity verification; a signature shows only that the holder of the same key wrote the note. Retraction cannot erase content already shown on or stored by readers' devices. The retraction mark is not signed, so the server could make a note appear retracted; since the server can already withhold notes, this is not a new weakness.
+**English:** End-to-end encryption in a web application assumes the delivered JavaScript is correct. A share link contains the content key itself, so anyone holding it can read. Ending a share cannot erase content and keys remaining on participants' devices. The content key does not change during a share, so there is no forward secrecy. The server can see client IP addresses, IDs, and the size, count, and timing of ciphertexts. On-device storage is not encrypted. Display names are not identity verification; a signature shows only that the holder of the same key wrote the note. Retraction cannot erase content already shown on or stored by readers' devices. A read receipt shows only that the other device displayed the note (or that its user replied), not that the content was understood. Even with receipts off, the server can see when member records are updated and notes are sent. The retraction mark is not signed, so the server could make a note appear retracted; since the server can already withhold notes, this is not a new weakness.
 
 **日本語：** 公開する場合は、ログイン不要で公衆が読める場所に本版を掲載し、実際の公開日時、コミットID、公開版のSHA-256を記録する。SHA-256は内容の同一性確認に使えるが、単独では公開日時の証明にならない。公開記録は掲載後の別コミットで追記するため、その後のファイルのSHA-256は掲載時の値と一致しない。
 
@@ -340,5 +360,6 @@
 
 | Version | Preparation date | Changes / 変更 |
 |---|---|---|
+| 1.2 | 2026-12-08 | 実施形態Cに8.5（暗号化したメンバーレコードで知らせる既読、返事による既読、知らせない設定）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.5 to Embodiment C (read receipts via encrypted member records, replying as reading, opt-out) as implemented and removed it from Embodiment F; extended verification and limitations |
 | 1.1 | 2026-12-08 | 実施形態Cに8.4（署名付きリアクションと、サーバーで暗号文を消す取り消し）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.4 to Embodiment C (signed reactions, and retraction that deletes ciphertext on the server) as implemented and removed them from Embodiment F; extended verification and limitations |
 | 1.0 | 2026-12-08 | 日英併記の防衛公開の初版。実施形態A〜E（実装）とF（提案）、検証、限界 / First bilingual defensive publication: Embodiments A–E (implemented) and F (proposed), verification, and limitations |

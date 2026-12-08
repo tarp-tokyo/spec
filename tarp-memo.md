@@ -10,7 +10,7 @@
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 本版の実際の公開日時 / Actual public release time of this version | 掲載後に第13節へ記録する / Recorded in Section 13 after posting |
+| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 16:06:19 JST（commit 751747b）。第13節 / See Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
 | 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み）。実施形態Fは提案 / Embodiments A–E implemented and deployed; Embodiment F proposed |
@@ -290,12 +290,16 @@
 
 **English:** When published, this edition is posted at a publicly readable location without login, recording the actual release time, commit ID, and SHA-256 of the released file. SHA-256 checks content identity but does not alone prove publication time. The release record is added in a separate commit after posting, so the file's SHA-256 afterwards does not match the value at posting.
 
+**日本語：** v1.0は2026-12-08 16:06:19 JSTに掲載した（commit 751747b）。公開記録は後の別コミットで追記したため、現在のファイルのSHA-256は表のcommit 751747b時点の値と一致しない。
+
+**English:** v1.0 was posted at 2026-12-08 16:06:19 JST (commit 751747b). The release record was added in a later, separate commit, so the SHA-256 of the current file does not match the value recorded for commit 751747b.
+
 | 記録項目 / Record field | v1.0 |
 |---|---|
-| 公開日時 / Public release time | （掲載後に記録 / to be recorded after posting） |
-| コミット / Commit | （掲載後に記録 / to be recorded after posting） |
-| 公開URL / Public URL | （掲載後に記録 / to be recorded after posting） |
-| SHA-256 | （掲載後に記録 / to be recorded after posting） |
+| 公開日時 / Public release time | 2026-12-08 16:06:19 JST |
+| コミット / Commit | 751747b6f24b2bcddaa7d8daa05520282d81a9f2 |
+| 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/751747b6f24b2bcddaa7d8daa05520282d81a9f2/tarp-memo.md |
+| SHA-256 | 979e048b90008170153a9ca53cb7b5390bd125797badc42bea68a2a5d0fa9731（commit 751747b時点の本文 / text as of commit 751747b） |
 | 公開者 / Publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License |
 

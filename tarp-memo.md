@@ -6,15 +6,15 @@
 | 項目 / Field | 内容 / Value |
 |---|---|
 | 文書ID / Document ID | TARP-MEMO-TD-001 |
-| 版 / Version | 1.3 — 防衛公開 / Defensive publication |
+| 版 / Version | 1.4 — 防衛公開 / Defensive publication |
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 16:54:52 JST（commit ed70ee5）。第13節 / See Section 13 |
+| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). See Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
-| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3); Embodiment F proposed |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4); Embodiment F proposed |
 
 ## 1. 目的・範囲 / Purpose and scope
 
@@ -28,14 +28,14 @@
 
 ## 2. 由来と状態区分 / Provenance and status categories
 
-**日本語：** 本版は「TARP Memo 技術仕様書」0.14.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+**日本語：** 本版は「TARP Memo 技術仕様書」0.15.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
 
-**English:** This edition is based on the "TARP Memo Technical Specification" 0.14.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.15.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
 
 | 状態 / Status | 内容 / Content |
 |---|---|
-| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読、メンバーを外す・招待の停止、以前のやり取りの読み戻し）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others, member removal and invite suspension, restoring earlier conversations), D (device sync), E (zoom, minimap, backgrounds) |
-| 提案実施形態 / Proposed embodiments | 実施形態F（即時の合図・プッシュ通知・古い追記の読み込み）/ Embodiment F (immediate hints, push notifications, loading older notes) |
+| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読、メンバーを外す・招待の停止、以前のやり取りの読み戻し、即時の合図）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others, member removal and invite suspension, restoring earlier conversations, immediate hints), D (device sync), E (zoom, minimap, backgrounds) |
+| 提案実施形態 / Proposed embodiments | 実施形態F（プッシュ通知・古い追記の読み込み）/ Embodiment F (push notifications, loading older notes) |
 
 ## 3. 技術分野・課題・概要 / Technical field, problems, and abstract
 
@@ -265,6 +265,28 @@
 3. Receiving devices show the earlier conversation above the new one, visually distinguished (faded, with a count). Messages whose name equals the viewer's display name are placed on the viewer's side. The earlier conversation is not signed; the names are as written in the original body.
 4. Ending the share again writes back the earlier conversation followed by the current one as quotations, so the conversation continues across repeated sharing and ending.
 
+### 8.8 即時の合図 / Immediate hints
+
+**日本語：**
+
+1. 端末は、画面が前面にあり共有中のカードがあるとき、共有IDとトークンの一覧を本文に入れてサーバーに接続を張ったままにする（`fetch` の読み込みストリーム。ヘッダーと本文を付けられない `EventSource` は使わない）。応答は1行1つのJSONである。
+2. 最初の行で、サーバーはトークンを確かめた共有ごとの今の版と、終了・拒否された共有の一覧を返す。招待トークンや一致しないトークンの共有には以後も合図しない。端末は手元の版より進んでいる共有、終わっている共有があれば、通常の差分取得を行う（接続していない間の取りこぼしを埋める）。
+3. サーバーは、共有の版を進めるすべての書き込みのあと（トランザクションの確定後）に、その共有を開いている接続へ「共有IDと版」だけを送る。共有が終わったときは「終わった」とだけ送る。中身、送り主、変更の種類は送らない。
+4. 端末は合図の版が手元の版より新しいときだけ、短い遅延（例：150ms）の後に通常の差分取得（7.2の暗号文の取得と復号）を行い、続けて届いた合図をまとめる。暗号の仕組みは変えない。
+5. サーバーは、合図がない間も一定の間隔（例：25秒）で空行を送り、途中の機器に接続を切られないようにする。また一定の時間（例：30分）で接続を区切り、端末にトークンを示して繋ぎ直させる。応答には中継機器に溜めさせない指示（例：`X-Accel-Buffering: no`）を付ける。
+6. 端末は、共有の増減やトークンの変化で繋ぎ直す。切れたら間隔を倍々に空けて（例：1秒から60秒まで）繋ぎ直し、短時間で閉じられた接続も失敗として扱う。繋がっている間は定期的な確認の間隔を延ばし（例：5秒から20秒）、繋がらない間は短い間隔に戻す。
+7. 1つの接続元からの同時接続の数を制限する（例：4本、アプリと中継の両方）。外されたメンバーの接続にも、外した直後の合図（版だけ）は届き、その端末は差分取得で拒否を受けてカードを終わらせる。
+
+**English:**
+
+1. While the page is in the foreground and shared cards exist, the device keeps a connection open to the server with the list of share IDs and tokens in the body (a `fetch` read stream; `EventSource` is not used because it cannot carry headers or a body). The response is one JSON object per line.
+2. In the first line, the server returns the current revision of each share whose token checked out and the list of ended or refused shares. Shares with invite tokens or mismatched tokens receive no hints afterwards. If any share is ahead of the local revision or has ended, the device performs the normal difference fetch (filling anything missed while disconnected).
+3. After every write that advances a share's revision (after the transaction commits), the server sends only "share ID and revision" to the connections that have that share open. When a share ends, it sends only "ended". It sends no content, sender, or kind of change.
+4. Only when a hint's revision is newer than the local one does the device perform the normal difference fetch (fetching and decrypting ciphertext as in 7.2) after a short delay (for example 150 ms), coalescing hints that arrive in a row. The encryption scheme is unchanged.
+5. While there are no hints, the server sends blank lines at an interval (for example 25 s) so intermediaries do not drop the connection. It also ends the connection after a period (for example 30 minutes) so the device reconnects and presents its tokens again. The response carries an instruction not to buffer at intermediaries (for example `X-Accel-Buffering: no`).
+6. The device reconnects when shares are added or removed or tokens change. After a disconnect it waits with doubling intervals (for example from 1 s up to 60 s), treating connections closed very soon as failures. While connected it lengthens the periodic check interval (for example from 5 s to 20 s) and returns to the short interval while disconnected.
+7. The number of simultaneous connections from one source is limited (for example 4, both in the application and the intermediary). A removed member's connection still receives the hint (revision only) right after removal; that device is then refused on the difference fetch and ends the card.
+
 ## 9. 実施形態D：アカウント不要の端末間同期（実装） / Embodiment D: account-less device sync (implemented)
 
 ### 9.1 鍵とレコード / Keys and records
@@ -329,15 +351,13 @@
 
 **日本語：**
 
-1. **即時の合図**：サーバーから「共有IDと版」だけを流し続ける接続を張り、合図を受けたら通常の差分取得を行う。暗号の仕組みは変えない。接続できない間は短い間隔の確認に戻る。
-2. **プッシュ通知**：利用者が付箋ごとに有効にし、サーバーは共有IDと版だけの合図を送る。端末の Service Worker が端末内の鍵で暗号文を取得・復号して、名前と本文の冒頭を表示する。本文を出さない設定も持つ。運営者とプッシュの配送業者に本文は渡らない。
-3. **古い追記の読み込み**：初回の取り込みで省いた古い追記を、版の範囲を指定して段階的に読み込む。
+1. **プッシュ通知**：利用者が付箋ごとに有効にし、サーバーは共有IDと版だけの合図（8.8と同じ形）を送る。端末の Service Worker が端末内の鍵で暗号文を取得・復号して、名前と本文の冒頭を表示する。本文を出さない設定も持つ。運営者とプッシュの配送業者に本文は渡らない。
+2. **古い追記の読み込み**：初回の取り込みで省いた古い追記を、版の範囲を指定して段階的に読み込む。
 
 **English:**
 
-1. **Immediate hints**: a long-lived connection from the server streams only "share ID and revision"; on a hint the device performs the normal difference fetch. The encryption scheme is unchanged. While the connection is unavailable, the device falls back to short-interval checks.
-2. **Push notifications**: enabled per note by the user; the server sends only a share-ID-and-revision hint. The device's Service Worker fetches and decrypts the ciphertext with on-device keys and shows the name and the start of the text, with a setting to hide the text. Neither the operator nor the push delivery provider receives the text.
-3. **Loading older notes**: older notes omitted from the first fetch are loaded step by step by revision range.
+1. **Push notifications**: enabled per note by the user; the server sends only a share-ID-and-revision hint (the same form as 8.8). The device's Service Worker fetches and decrypts the ciphertext with on-device keys and shows the name and the start of the text, with a setting to hide the text. Neither the operator nor the push delivery provider receives the text.
+2. **Loading older notes**: older notes omitted from the first fetch are loaded step by step by revision range.
 
 ## 12. 検証 / Verification
 
@@ -349,6 +369,7 @@
 - リアクションと取り消し（v1.1）：リアクションが全員に同じ数で届き付け外しできること、他人の名義のリアクションと署名の後で書き換えたリアクションが表示されないこと、取り消すとDBの暗号文が消え全員の表示から本文とリアクションが消えること、他人の追記は取り消せず送信待ちから捨てられること、古いクライアントに取り消した追記が返らないこと、二台から送った同じリアクションが一回だけ記録されること。
 - 相手に見える既読（v1.2）：読んだ位置がメンバーレコードで相手に届くこと、位置が変わらなければ送り直さないこと、返事を送るとそれより前を読んだと知らせること、知らせない設定では位置を送らず相手の既読は見られること、ブラウザ二つで相手が読むと自分の最後の追記の下に「既読」が出ること。
 - メンバーを外す・招待の停止・以前のやり取り（v1.3）：外したメンバーは取得も書き込みも拒否され、残るメンバーの一覧から消えること、参加者は人を外せないこと、招待を止めると参加できず戻すと参加できること、ブラウザ二つで外された側のカードが普通のカードに戻ること、書き戻した引用をチャットとして共有し直すと発言（空行を含む）が以前のやり取りとして相手に届き、再び終えると同じ本文に戻ること。
+- 即時の合図（v1.4）：版が進むと共有IDと版だけが届き中身を含まないこと、作成者が終えると「終わった」が届くこと、招待トークンや違うトークンの共有には合図しないこと、外したメンバーは合図の後の取得で拒否されること、1つの接続元からの接続は4本までで切断すると空くこと、ブラウザ二つで相手の送ったメッセージが約0.2秒で表示されること、本番の中継を通しても最初の行が溜められずに届くこと。
 - 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
 
 **English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
@@ -359,13 +380,14 @@
 - Reactions and retraction (v1.1): reactions reach everyone with the same counts and can be added and removed; reactions claiming another member and reactions altered after signing are not shown; retracting deletes the ciphertext in the database and removes the text and reactions from everyone's display; others' notes cannot be retracted and such operations are dropped from the outbox; older clients do not receive retracted notes; the same reaction sent from two devices is recorded once.
 - Read receipts visible to others (v1.2): the read position reaches others through the member record; it is not resent when unchanged; replying reports everything before the reply as read; with the setting off the position is not sent while others' receipts remain visible; in two browsers, "read" appears below one's last note when the other member reads it.
 - Member removal, invite suspension, and earlier conversations (v1.3): a removed member is refused reads and writes and disappears from the remaining member list; participants cannot remove others; with the invite stopped no one can join, and joining works again when it is restored; in two browsers, the removed side's card becomes an ordinary card; re-sharing a written-back quotation as chat delivers its messages (including blank lines) to others as earlier conversation, and ending again yields the same body.
+- Immediate hints (v1.4): when the revision advances, only the share ID and revision arrive, without content; "ended" arrives when the creator ends the share; shares with invite or mismatched tokens get no hints; a removed member is refused on the fetch after the hint; one source can open at most 4 connections and a slot frees when one is closed; in two browsers, a message sent by the other member appears in about 0.2 s; through the production intermediary, the first line arrives without buffering.
 - Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
 
 ## 13. 限界と公開記録 / Limitations and publication record
 
-**日本語：** ウェブアプリの端末間暗号化は、配信されるJavaScriptが正しいことを前提とする。共有リンクは内容鍵そのものを含み、リンクを持つ人は読める。共有をやめても、参加者の端末に残る内容と鍵は消せない。内容鍵は共有の間変わらず、前方秘匿性はない。サーバーには接続元のIPアドレス、ID、暗号文の大きさ・件数・時刻が見える。端末内の保存は暗号化しない。表示名は本人確認ではなく、署名が示すのは同じ鍵の持ち主が書いたことである。取り消しは、すでに読んだ人の端末や画面に残った内容を消せない。既読は、相手の端末がその追記を画面に表示したこと（または返事を送ったこと）を示すだけで、内容を理解したことは示さない。既読を知らせない設定でも、メンバーレコードの更新や追記の送信の時刻はサーバーに見える。メンバーを外しても、その人が手元に持つ内容と内容鍵は消せず、招待を止めなければ招待リンクで参加し直せる。サーバーには、誰がいつ外されたか、招待を止めているかが見える。以前のやり取りの名前は署名で確かめられない。取り消しの印には署名がなく、サーバーは追記を取り消したように見せかけられるが、サーバーはもともと追記を届けないこともできるため、新しい弱さではない。
+**日本語：** ウェブアプリの端末間暗号化は、配信されるJavaScriptが正しいことを前提とする。共有リンクは内容鍵そのものを含み、リンクを持つ人は読める。共有をやめても、参加者の端末に残る内容と鍵は消せない。内容鍵は共有の間変わらず、前方秘匿性はない。サーバーには接続元のIPアドレス、ID、暗号文の大きさ・件数・時刻が見える。端末内の保存は暗号化しない。表示名は本人確認ではなく、署名が示すのは同じ鍵の持ち主が書いたことである。取り消しは、すでに読んだ人の端末や画面に残った内容を消せない。既読は、相手の端末がその追記を画面に表示したこと（または返事を送ったこと）を示すだけで、内容を理解したことは示さない。既読を知らせない設定でも、メンバーレコードの更新や追記の送信の時刻はサーバーに見える。メンバーを外しても、その人が手元に持つ内容と内容鍵は消せず、招待を止めなければ招待リンクで参加し直せる。サーバーには、誰がいつ外されたか、招待を止めているかが見える。以前のやり取りの名前は署名で確かめられない。即時の合図の接続により、サーバーにはどの共有をいつからいつまで開いていたかが見える。取り消しの印には署名がなく、サーバーは追記を取り消したように見せかけられるが、サーバーはもともと追記を届けないこともできるため、新しい弱さではない。
 
-**English:** End-to-end encryption in a web application assumes the delivered JavaScript is correct. A share link contains the content key itself, so anyone holding it can read. Ending a share cannot erase content and keys remaining on participants' devices. The content key does not change during a share, so there is no forward secrecy. The server can see client IP addresses, IDs, and the size, count, and timing of ciphertexts. On-device storage is not encrypted. Display names are not identity verification; a signature shows only that the holder of the same key wrote the note. Retraction cannot erase content already shown on or stored by readers' devices. A read receipt shows only that the other device displayed the note (or that its user replied), not that the content was understood. Even with receipts off, the server can see when member records are updated and notes are sent. Removing a member cannot erase the content and content key they hold, and unless the invite is stopped they can rejoin with the invite link. The server can see who was removed when and whether the invite is stopped. Names in an earlier conversation cannot be verified by signatures. The retraction mark is not signed, so the server could make a note appear retracted; since the server can already withhold notes, this is not a new weakness.
+**English:** End-to-end encryption in a web application assumes the delivered JavaScript is correct. A share link contains the content key itself, so anyone holding it can read. Ending a share cannot erase content and keys remaining on participants' devices. The content key does not change during a share, so there is no forward secrecy. The server can see client IP addresses, IDs, and the size, count, and timing of ciphertexts. On-device storage is not encrypted. Display names are not identity verification; a signature shows only that the holder of the same key wrote the note. Retraction cannot erase content already shown on or stored by readers' devices. A read receipt shows only that the other device displayed the note (or that its user replied), not that the content was understood. Even with receipts off, the server can see when member records are updated and notes are sent. Removing a member cannot erase the content and content key they hold, and unless the invite is stopped they can rejoin with the invite link. The server can see who was removed when and whether the invite is stopped. Names in an earlier conversation cannot be verified by signatures. Through the immediate-hint connection, the server can see which shares were open and from when to when. The retraction mark is not signed, so the server could make a note appear retracted; since the server can already withhold notes, this is not a new weakness.
 
 **日本語：** 公開する場合は、ログイン不要で公衆が読める場所に本版を掲載し、実際の公開日時、コミットID、公開版のSHA-256を記録する。SHA-256は内容の同一性確認に使えるが、単独では公開日時の証明にならない。公開記録は掲載後の別コミットで追記するため、その後のファイルのSHA-256は掲載時の値と一致しない。
 
@@ -406,6 +428,7 @@
 
 | Version | Preparation date | Changes / 変更 |
 |---|---|---|
+| 1.4 | 2026-12-08 | 実施形態Cに8.8（共有IDと版だけを流す即時の合図）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.8 to Embodiment C (immediate hints carrying only share ID and revision) as implemented and removed it from Embodiment F; extended verification and limitations |
 | 1.3 | 2026-12-08 | 実施形態Cに8.6（作成者によるメンバーの除外と招待の停止）と8.7（書き戻した引用を以前のやり取りとして読み戻す）を追加し、8.1に吹き出しの形、実施形態Eにカードの大きさと本文のスクロールを追記。検証と限界を追記 / Added 8.6 (member removal and invite suspension by the creator) and 8.7 (restoring written-back quotations as earlier conversation) to Embodiment C, the balloon shape to 8.1, and card size with in-card scrolling to Embodiment E; extended verification and limitations |
 | 1.2 | 2026-12-08 | 実施形態Cに8.5（暗号化したメンバーレコードで知らせる既読、返事による既読、知らせない設定）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.5 to Embodiment C (read receipts via encrypted member records, replying as reading, opt-out) as implemented and removed it from Embodiment F; extended verification and limitations |
 | 1.1 | 2026-12-08 | 実施形態Cに8.4（署名付きリアクションと、サーバーで暗号文を消す取り消し）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.4 to Embodiment C (signed reactions, and retraction that deletes ciphertext on the server) as implemented and removed them from Embodiment F; extended verification and limitations |

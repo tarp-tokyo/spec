@@ -6,15 +6,15 @@
 | 項目 / Field | 内容 / Value |
 |---|---|
 | 文書ID / Document ID | TARP-MEMO-TD-001 |
-| 版 / Version | 1.2 — 防衛公開 / Defensive publication |
+| 版 / Version | 1.3 — 防衛公開 / Defensive publication |
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 16:34:56 JST（commit 9f931fe）。第13節 / See Section 13 |
+| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). See Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
-| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2); Embodiment F proposed |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3); Embodiment F proposed |
 
 ## 1. 目的・範囲 / Purpose and scope
 
@@ -28,13 +28,13 @@
 
 ## 2. 由来と状態区分 / Provenance and status categories
 
-**日本語：** 本版は「TARP Memo 技術仕様書」0.13.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+**日本語：** 本版は「TARP Memo 技術仕様書」0.14.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
 
-**English:** This edition is based on the "TARP Memo Technical Specification" 0.13.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.14.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
 
 | 状態 / Status | 内容 / Content |
 |---|---|
-| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others), D (device sync), E (zoom, minimap, backgrounds) |
+| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読、メンバーを外す・招待の停止、以前のやり取りの読み戻し）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others, member removal and invite suspension, restoring earlier conversations), D (device sync), E (zoom, minimap, backgrounds) |
 | 提案実施形態 / Proposed embodiments | 実施形態F（即時の合図・プッシュ通知・古い追記の読み込み）/ Embodiment F (immediate hints, push notifications, loading older notes) |
 
 ## 3. 技術分野・課題・概要 / Technical field, problems, and abstract
@@ -141,9 +141,9 @@
 
 ### 8.1 付箋の種類 / Note kind
 
-**日本語：** 共有カードの本文の平文に「種類」を持たせ、作成者が「カード」と「チャット」を切り替える。種類は暗号文の中にあるためサーバーには分からず、全員の端末に同じ見た目で届く。チャットでは、追記を吹き出し（自分は右、他人は左）として付箋の中に表示し、入力欄を付箋の下に置く。THINK では話題ごとのチャット付箋をボードに並べ、OUTLINE では直近の数件と入力欄を項目の下に出す。
+**日本語：** 共有カードの本文の平文に「種類」を持たせ、作成者が「カード」と「チャット」を切り替える。種類は暗号文の中にあるためサーバーには分からず、全員の端末に同じ見た目で届く。チャットでは、追記を吹き出し（自分は右、他人は左）として付箋の中に表示し、入力欄を付箋の下に置く。チャット付箋は、普通のカードと見分けられるように、角を丸めた四角の左下に尻尾を付けた吹き出しの形で描く。THINK では話題ごとのチャット付箋をボードに並べ、OUTLINE では直近の数件と入力欄を項目の下に出す。
 
-**English:** The plaintext of a shared card's body carries a "kind", which the creator switches between "card" and "chat". Because the kind is inside the ciphertext, the server cannot see it, and every device renders it the same way. In chat, notes are shown as bubbles inside the note (own on the right, others on the left), with the input at the bottom of the note. THINK lays out one chat note per topic on the board; OUTLINE shows the latest few messages and an input under the item.
+**English:** The plaintext of a shared card's body carries a "kind", which the creator switches between "card" and "chat". Because the kind is inside the ciphertext, the server cannot see it, and every device renders it the same way. In chat, notes are shown as bubbles inside the note (own on the right, others on the left), with the input at the bottom of the note. A chat note itself is drawn as a speech balloon (a rounded rectangle with a tail at the bottom left) so it can be told apart from ordinary cards. THINK lays out one chat note per topic on the board; OUTLINE shows the latest few messages and an input under the item.
 
 ### 8.2 メンバーと署名 / Members and signatures
 
@@ -231,6 +231,40 @@
 5. Users can switch "let others see when I have read" per profile (carried by device sync). When off, the member record is resent without the position. Others' receipts remain visible when it is off.
 6. The same person's multiple devices are treated as the same member. Because the local read position converges to the larger value through device sync, the position sent converges too.
 
+### 8.6 メンバーを外す・招待の停止 / Removing members and suspending the invite
+
+**日本語：**
+
+1. 作成者は、共有ごとのメンバーの一覧（名前、作成者の印、公開鍵の指紋）から、参加者を外せる。端末は確認を求めてから、サーバーにメンバーIDを指定して外すよう求める。サーバーはトークンから作成者であることを確かめ、その参加者の状態を「外した」にし、共有の版を進める。
+2. 外された参加者のトークンでは、サーバーは取得も書き込みも拒否する。その人の端末は、拒否を受けると、手元の内容と追記を本文に書き戻した普通のカードにする（7.4の終了と同じ扱い）。
+3. 共有の状態には、今いるメンバーのIDの一覧を含める。受け取った端末は、一覧にないメンバーのメンバーレコードを、既読の数（8.5）などに数えない。
+4. 作成者は、招待リンクでの参加を止められる。止めている間、サーバーは招待トークンでの取得（プレビュー）と参加を拒否する。今いるメンバーのトークンには影響しない。招待を止めているかどうかは、作成者にだけ返す。
+5. 外された人は過去の内容鍵を知っているため、招待リンクを持っていれば、招待を止めない限り、別のメンバーとして参加し直せる。端末はこのことを外す前に案内する。内容鍵は取り替えない。
+
+**English:**
+
+1. From the per-share member list (name, creator mark, public-key fingerprint), the creator can remove a participant. The device asks for confirmation and then asks the server to remove the member ID. The server confirms from the token that the caller is the creator, marks the participant "removed", and advances the share revision.
+2. The server rejects both reads and writes with a removed participant's token. On rejection, that person's device turns the card into an ordinary card with the local content and notes written back into the body (the same handling as ending in 7.4).
+3. The share state includes the list of current member IDs. Receiving devices do not count member records of members missing from the list, for example in read counts (8.5).
+4. The creator can stop joining through the invite link. While stopped, the server rejects both preview reads and joining with the invite token. Current members' tokens are unaffected. Whether the invite is stopped is returned only to the creator.
+5. A removed person knows the past content key, so with the invite link they can rejoin as a different member unless the invite is stopped. The device explains this before removal. The content key is not replaced.
+
+### 8.7 以前のやり取りの読み戻し / Restoring earlier conversations
+
+**日本語：**
+
+1. 共有が終わると、各端末はチャットの発言を `> 名前：本文` の引用の並びとして本文の末尾に書き戻す（7.4）。発言の区切りは `>` だけの行とし、発言の中の空行は `> ` として区切りと区別する。
+2. この本文のカードを再び「チャット」として共有するとき、端末は本文の末尾の引用の並びを読み取り、本文の残りを話題に、発言の並び（名前と本文）を「以前のやり取り」として、本文と一緒に内容鍵で暗号化して送る。読み取れない形なら、本文をそのまま話題にする。暗号文の大きさの上限に収まるよう、古い発言から省く。
+3. 受け取った端末は、以前のやり取りを新しいやり取りの上に区別して（薄く、件数を添えて）表示する。自分の表示名と同じ名前の発言は自分の側に置く。以前のやり取りには署名がなく、名前は元の本文に書かれていたとおりである。
+4. 再び共有を終えると、以前のやり取り、今回のやり取りの順に引用として書き戻すため、共有と終了を繰り返してもやり取りが続く。
+
+**English:**
+
+1. When sharing ends, each device writes chat messages back to the end of the body as a sequence of `> name: text` quotations (7.4). Messages are separated by lines consisting of `>` only; blank lines inside a message become `> ` and are distinguished from separators.
+2. When a card with such a body is shared again as "chat", the device reads the trailing quotation sequence and sends the rest of the body as the topic and the message sequence (names and texts) as "earlier conversation", encrypted with the content key together with the body. If the format cannot be read, the body is used as the topic as is. The oldest messages are dropped to fit the ciphertext size limit.
+3. Receiving devices show the earlier conversation above the new one, visually distinguished (faded, with a count). Messages whose name equals the viewer's display name are placed on the viewer's side. The earlier conversation is not signed; the names are as written in the original body.
+4. Ending the share again writes back the earlier conversation followed by the current one as quotations, so the conversation continues across repeated sharing and ending.
+
 ## 9. 実施形態D：アカウント不要の端末間同期（実装） / Embodiment D: account-less device sync (implemented)
 
 ### 9.1 鍵とレコード / Keys and records
@@ -280,6 +314,7 @@
 3. カードが一定数（例：150枚）を超えたら、表示範囲の外にあるカードを描かない。
 4. 縮図（ミニマップ）は全体の範囲と今の表示範囲を描き、押した・引いた位置へ移る。引いている間は縮図の範囲を固定し、枠の動きで縮図が伸び縮みしないようにする。未読のある付箋に点を出す。
 5. 背景（方眼・ドット・横罫・無地・画像）を端末ごとに選べる。方眼などは表示の拡大率と移動に合わせて間隔と位置を変える。画像は端末の中で縮小してから保存し、サーバーに送らない。
+6. 大きさを決めていないカードは本文の高さに上限を設け、本文をカードの中でスクロールさせる。カードの角のつまみ（またはキーボード）で幅と高さを決められ、決めた大きさは文書に記録する。ボードの上でのホイールは、スクロールできる本文の上では本文のスクロールを優先する。
 
 **English:**
 
@@ -288,6 +323,7 @@
 3. Above a number of cards (for example 150), cards outside the visible range are not drawn.
 4. The overview (minimap) draws the whole extent and the current view and moves to where it is pressed or dragged. While dragging, the overview's extent is frozen so it does not resize with the frame. Notes with unread messages get a dot.
 5. Backgrounds (grid, dots, ruled lines, plain, image) are chosen per device. Grids and similar patterns change spacing and position with zoom and pan. Images are downscaled on the device before saving and are not sent to the server.
+6. Cards without a set size cap the height of their body and scroll the body inside the card. A grip at the card's corner (or the keyboard) sets width and height, which are recorded in the document. Over a scrollable body, the wheel scrolls the body before panning the board.
 
 ## 11. 実施形態F：チャットの拡張（提案） / Embodiment F: chat extensions (proposed)
 
@@ -312,6 +348,7 @@
 - 未読：既読の位置より新しい他人の追記だけを数えること、自分の追記と送信待ちを数えないこと、端末間同期で既読の位置が大きい方になること、画面に表示すると既読になりタイトル・バッジ・縮図の点が消えること、付箋が画面外のときだけ通知が出ること。
 - リアクションと取り消し（v1.1）：リアクションが全員に同じ数で届き付け外しできること、他人の名義のリアクションと署名の後で書き換えたリアクションが表示されないこと、取り消すとDBの暗号文が消え全員の表示から本文とリアクションが消えること、他人の追記は取り消せず送信待ちから捨てられること、古いクライアントに取り消した追記が返らないこと、二台から送った同じリアクションが一回だけ記録されること。
 - 相手に見える既読（v1.2）：読んだ位置がメンバーレコードで相手に届くこと、位置が変わらなければ送り直さないこと、返事を送るとそれより前を読んだと知らせること、知らせない設定では位置を送らず相手の既読は見られること、ブラウザ二つで相手が読むと自分の最後の追記の下に「既読」が出ること。
+- メンバーを外す・招待の停止・以前のやり取り（v1.3）：外したメンバーは取得も書き込みも拒否され、残るメンバーの一覧から消えること、参加者は人を外せないこと、招待を止めると参加できず戻すと参加できること、ブラウザ二つで外された側のカードが普通のカードに戻ること、書き戻した引用をチャットとして共有し直すと発言（空行を含む）が以前のやり取りとして相手に届き、再び終えると同じ本文に戻ること。
 - 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
 
 **English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
@@ -321,13 +358,14 @@
 - Unread: only others' notes newer than the read position are counted; own and pending notes are not; device sync takes the larger read position; displaying the note marks it read and clears the title, badge, and minimap dot; notifications appear only when the note is off screen.
 - Reactions and retraction (v1.1): reactions reach everyone with the same counts and can be added and removed; reactions claiming another member and reactions altered after signing are not shown; retracting deletes the ciphertext in the database and removes the text and reactions from everyone's display; others' notes cannot be retracted and such operations are dropped from the outbox; older clients do not receive retracted notes; the same reaction sent from two devices is recorded once.
 - Read receipts visible to others (v1.2): the read position reaches others through the member record; it is not resent when unchanged; replying reports everything before the reply as read; with the setting off the position is not sent while others' receipts remain visible; in two browsers, "read" appears below one's last note when the other member reads it.
+- Member removal, invite suspension, and earlier conversations (v1.3): a removed member is refused reads and writes and disappears from the remaining member list; participants cannot remove others; with the invite stopped no one can join, and joining works again when it is restored; in two browsers, the removed side's card becomes an ordinary card; re-sharing a written-back quotation as chat delivers its messages (including blank lines) to others as earlier conversation, and ending again yields the same body.
 - Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
 
 ## 13. 限界と公開記録 / Limitations and publication record
 
-**日本語：** ウェブアプリの端末間暗号化は、配信されるJavaScriptが正しいことを前提とする。共有リンクは内容鍵そのものを含み、リンクを持つ人は読める。共有をやめても、参加者の端末に残る内容と鍵は消せない。内容鍵は共有の間変わらず、前方秘匿性はない。サーバーには接続元のIPアドレス、ID、暗号文の大きさ・件数・時刻が見える。端末内の保存は暗号化しない。表示名は本人確認ではなく、署名が示すのは同じ鍵の持ち主が書いたことである。取り消しは、すでに読んだ人の端末や画面に残った内容を消せない。既読は、相手の端末がその追記を画面に表示したこと（または返事を送ったこと）を示すだけで、内容を理解したことは示さない。既読を知らせない設定でも、メンバーレコードの更新や追記の送信の時刻はサーバーに見える。取り消しの印には署名がなく、サーバーは追記を取り消したように見せかけられるが、サーバーはもともと追記を届けないこともできるため、新しい弱さではない。
+**日本語：** ウェブアプリの端末間暗号化は、配信されるJavaScriptが正しいことを前提とする。共有リンクは内容鍵そのものを含み、リンクを持つ人は読める。共有をやめても、参加者の端末に残る内容と鍵は消せない。内容鍵は共有の間変わらず、前方秘匿性はない。サーバーには接続元のIPアドレス、ID、暗号文の大きさ・件数・時刻が見える。端末内の保存は暗号化しない。表示名は本人確認ではなく、署名が示すのは同じ鍵の持ち主が書いたことである。取り消しは、すでに読んだ人の端末や画面に残った内容を消せない。既読は、相手の端末がその追記を画面に表示したこと（または返事を送ったこと）を示すだけで、内容を理解したことは示さない。既読を知らせない設定でも、メンバーレコードの更新や追記の送信の時刻はサーバーに見える。メンバーを外しても、その人が手元に持つ内容と内容鍵は消せず、招待を止めなければ招待リンクで参加し直せる。サーバーには、誰がいつ外されたか、招待を止めているかが見える。以前のやり取りの名前は署名で確かめられない。取り消しの印には署名がなく、サーバーは追記を取り消したように見せかけられるが、サーバーはもともと追記を届けないこともできるため、新しい弱さではない。
 
-**English:** End-to-end encryption in a web application assumes the delivered JavaScript is correct. A share link contains the content key itself, so anyone holding it can read. Ending a share cannot erase content and keys remaining on participants' devices. The content key does not change during a share, so there is no forward secrecy. The server can see client IP addresses, IDs, and the size, count, and timing of ciphertexts. On-device storage is not encrypted. Display names are not identity verification; a signature shows only that the holder of the same key wrote the note. Retraction cannot erase content already shown on or stored by readers' devices. A read receipt shows only that the other device displayed the note (or that its user replied), not that the content was understood. Even with receipts off, the server can see when member records are updated and notes are sent. The retraction mark is not signed, so the server could make a note appear retracted; since the server can already withhold notes, this is not a new weakness.
+**English:** End-to-end encryption in a web application assumes the delivered JavaScript is correct. A share link contains the content key itself, so anyone holding it can read. Ending a share cannot erase content and keys remaining on participants' devices. The content key does not change during a share, so there is no forward secrecy. The server can see client IP addresses, IDs, and the size, count, and timing of ciphertexts. On-device storage is not encrypted. Display names are not identity verification; a signature shows only that the holder of the same key wrote the note. Retraction cannot erase content already shown on or stored by readers' devices. A read receipt shows only that the other device displayed the note (or that its user replied), not that the content was understood. Even with receipts off, the server can see when member records are updated and notes are sent. Removing a member cannot erase the content and content key they hold, and unless the invite is stopped they can rejoin with the invite link. The server can see who was removed when and whether the invite is stopped. Names in an earlier conversation cannot be verified by signatures. The retraction mark is not signed, so the server could make a note appear retracted; since the server can already withhold notes, this is not a new weakness.
 
 **日本語：** 公開する場合は、ログイン不要で公衆が読める場所に本版を掲載し、実際の公開日時、コミットID、公開版のSHA-256を記録する。SHA-256は内容の同一性確認に使えるが、単独では公開日時の証明にならない。公開記録は掲載後の別コミットで追記するため、その後のファイルのSHA-256は掲載時の値と一致しない。
 
@@ -364,6 +402,7 @@
 
 | Version | Preparation date | Changes / 変更 |
 |---|---|---|
+| 1.3 | 2026-12-08 | 実施形態Cに8.6（作成者によるメンバーの除外と招待の停止）と8.7（書き戻した引用を以前のやり取りとして読み戻す）を追加し、8.1に吹き出しの形、実施形態Eにカードの大きさと本文のスクロールを追記。検証と限界を追記 / Added 8.6 (member removal and invite suspension by the creator) and 8.7 (restoring written-back quotations as earlier conversation) to Embodiment C, the balloon shape to 8.1, and card size with in-card scrolling to Embodiment E; extended verification and limitations |
 | 1.2 | 2026-12-08 | 実施形態Cに8.5（暗号化したメンバーレコードで知らせる既読、返事による既読、知らせない設定）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.5 to Embodiment C (read receipts via encrypted member records, replying as reading, opt-out) as implemented and removed it from Embodiment F; extended verification and limitations |
 | 1.1 | 2026-12-08 | 実施形態Cに8.4（署名付きリアクションと、サーバーで暗号文を消す取り消し）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.4 to Embodiment C (signed reactions, and retraction that deletes ciphertext on the server) as implemented and removed them from Embodiment F; extended verification and limitations |
 | 1.0 | 2026-12-08 | 日英併記の防衛公開の初版。実施形態A〜E（実装）とF（提案）、検証、限界 / First bilingual defensive publication: Embodiments A–E (implemented) and F (proposed), verification, and limitations |

@@ -6,15 +6,15 @@
 | 項目 / Field | 内容 / Value |
 |---|---|
 | 文書ID / Document ID | TARP-MEMO-TD-001 |
-| 版 / Version | 1.6 — 防衛公開 / Defensive publication |
+| 版 / Version | 1.7 — 防衛公開 / Defensive publication |
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。v1.5：2026-12-08 17:21:58 JST（commit 93bda1e）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). v1.5: 2026-12-08 17:21:58 JST (commit 93bda1e). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 17:30:43 JST（commit 671c49b）。第13節 / See Section 13 |
+| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。v1.5：2026-12-08 17:21:58 JST（commit 93bda1e）。v1.6：2026-12-08 17:30:43 JST（commit 671c49b）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). v1.5: 2026-12-08 17:21:58 JST (commit 93bda1e). v1.6: 2026-12-08 17:30:43 JST (commit 671c49b). See Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
-| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5、古い追記の読み込みはv1.6）。実施形態Fの提案はすべて実装し、実施形態Cに移した / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5, loading older notes in v1.6); all proposals of Embodiment F have been implemented and moved into Embodiment C |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Aの集中モードはv1.7、Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5、古い追記の読み込みはv1.6）。実施形態Fの提案はすべて実装し、実施形態Cに移した / Embodiments A–E implemented and deployed (focus mode in A added in v1.7, reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5, loading older notes in v1.6); all proposals of Embodiment F have been implemented and moved into Embodiment C |
 
 ## 1. 目的・範囲 / Purpose and scope
 
@@ -28,13 +28,13 @@
 
 ## 2. 由来と状態区分 / Provenance and status categories
 
-**日本語：** 本版は「TARP Memo 技術仕様書」0.17.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+**日本語：** 本版は「TARP Memo 技術仕様書」0.18.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
 
-**English:** This edition is based on the "TARP Memo Technical Specification" 0.17.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.18.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
 
 | 状態 / Status | 内容 / Content |
 |---|---|
-| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読、メンバーを外す・招待の停止、以前のやり取りの読み戻し、即時の合図、端末で復号するプッシュ通知、古い追記の読み込み）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others, member removal and invite suspension, restoring earlier conversations, immediate hints, push notifications decrypted on the device, loading older notes), D (device sync), E (zoom, minimap, backgrounds) |
+| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面、集中モード）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読、メンバーを外す・招待の停止、以前のやり取りの読み戻し、即時の合図、端末で復号するプッシュ通知、古い追記の読み込み）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views, focus mode), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others, member removal and invite suspension, restoring earlier conversations, immediate hints, push notifications decrypted on the device, loading older notes), D (device sync), E (zoom, minimap, backgrounds) |
 | 提案実施形態 / Proposed embodiments | なし（実施形態Fの提案はv1.1〜v1.6ですべて実装した。第11節）/ None (all proposals of Embodiment F were implemented in v1.1–v1.6; see Section 11) |
 
 ## 3. 技術分野・課題・概要 / Technical field, problems, and abstract
@@ -87,6 +87,7 @@
 2. 階層は親カードIDだけで表す。OUTLINE で字下げを変えると親カードIDが変わり、THINK の座標は変えない。THINK では親子を点線で自動的に結ぶ。
 3. 親子とは別に、カード同士を無向のつながりで結べる。つながりの端点はIDの小さい方を先にして正規化し、重複・自己・親子のつながりを作らない。
 4. 操作は「現在の文書＋コマンド → 新しい文書」の純粋関数として表し、IDと時刻をコマンドに含めることで、同じ入力から同じ結果を得る。
+5. 集中モード：どちらの画面からも、1枚のカードを画面の中央に大きく開ける。周りを暗くしたモーダルのダイアログとして開き、チャット付箋はそのままチャットとして、ほかのカードは大きなエディタとして使う。開いている間、そのカードの編集はダイアログの中だけで行い、ボードやアウトラインの同じカードは編集の状態にしない。狭い画面では画面いっぱいに近い大きさにし、ブラウザの見えている領域（visual viewport）の高さと位置に合わせることで、ソフトウェアキーボードが開いても入力欄が隠れないようにする。Escは編集中なら編集だけを終え、もう一度で閉じる。開いているカードのIDは文書ではなく端末の設定として保存し、アプリを開き直すと、そのカードがまだあれば同じカードを集中モードで開く。ほかの端末や共有の相手には伝えない。
 
 **English:**
 
@@ -94,6 +95,7 @@
 2. Hierarchy is expressed only by the parent card ID. Changing indentation in OUTLINE changes the parent ID without changing THINK coordinates. THINK connects parents and children with dotted lines automatically.
 3. Apart from parent–child relations, cards can be joined by undirected links. Link endpoints are normalized with the smaller ID first, and duplicate, self, or parent–child links are not created.
 4. Operations are pure functions "current document + command → new document"; IDs and times are carried in the command so the same input always yields the same result.
+5. Focus mode: from either view, one card can be opened large in the middle of the screen. It opens as a modal dialog with the surroundings dimmed; a chat note is used as a chat and other cards as a large editor. While it is open, that card is edited only inside the dialog, and the same card on the board or outline is not put into editing. On narrow screens it nearly fills the screen and follows the height and position of the browser's visible area (visual viewport), so the input stays visible when the software keyboard opens. Escape ends editing first and closes on a second press. The ID of the open card is stored as a device setting, not in the document; when the app is reopened, the same card opens in focus mode if it still exists. It is not conveyed to other devices or share members.
 
 ## 7. 実施形態B：カード単位の端末間暗号化共有（実装） / Embodiment B: per-card end-to-end encrypted sharing (implemented)
 
@@ -406,6 +408,7 @@
 - 即時の合図（v1.4）：版が進むと共有IDと版だけが届き中身を含まないこと、作成者が終えると「終わった」が届くこと、招待トークンや違うトークンの共有には合図しないこと、外したメンバーは合図の後の取得で拒否されること、1つの接続元からの接続は4本までで切断すると空くこと、ブラウザ二つで相手の送ったメッセージが約0.2秒で表示されること、本番の中継を通しても最初の行が溜められずに届くこと。
 - プッシュ通知（v1.5）：暗号化した中身を、サーバーと別に書いた受け取る側の復号で戻せ、別の端末の鍵では読めないこと、同じ中身でも毎回違う暗号文になること、VAPIDの署名が公開鍵で確かめられること、決まった配送業者以外の宛先を受け付けないこと、書いた人以外の購読にだけ共有IDと版を送り本文を含まないこと、接続を開いている端末には送らないこと、消滅を返された購読・外したメンバーと終わった共有の購読が消えること、Service Workerの処理が端末の鍵で復号して「名前：本文」を作り自分の追記を除くこと、本文を出さない設定と知らない共有では中身のない通知になること。本番で鍵の表と公開鍵の配布、Service Workerの配信を確かめた。実機（配送業者を通した受信）でも、通知が届くことを確かめた。
 - 古い追記の読み込み（v1.6）：初めの取り込みで省いた追記を古い方へ数回に分けて読み込め、残りの数が正しく減ること、古い追記へのリアクションと取り消しがそろうこと、送り主の確認が通ること、招待トークンでは読めないこと、ブラウザで読み込みの操作から古い追記が戻ること。
+- 集中モード（v1.7）：チャット付箋と普通のカードを集中モードで開けること、広い画面では中央に開いて周りが暗くなり、狭い画面では画面いっぱいに近い大きさになること、Escで編集だけを終え、もう一度で閉じること、再読み込みの後も同じカードが集中モードで開き、チャットの入力欄に入力できること。
 - 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
 
 **English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
@@ -419,6 +422,7 @@
 - Immediate hints (v1.4): when the revision advances, only the share ID and revision arrive, without content; "ended" arrives when the creator ends the share; shares with invite or mismatched tokens get no hints; a removed member is refused on the fetch after the hint; one source can open at most 4 connections and a slot frees when one is closed; in two browsers, a message sent by the other member appears in about 0.2 s; through the production intermediary, the first line arrives without buffering.
 - Push notifications (v1.5): encrypted payloads are recovered by a receiver-side decryption written separately from the server and cannot be read with another device's key; the same payload yields different ciphertext each time; the VAPID signature verifies with the public key; endpoints outside known push services are refused; only subscriptions of members other than the writer receive share ID and revision, without text; devices with the connection open receive nothing; subscriptions reported gone, of removed members, and of ended shares are deleted; the Service Worker logic decrypts with on-device keys to build "name: text" and excludes its own notes; the hide-text setting and unknown shares produce a content-free notification. In production, the key table, public-key endpoint, and Service Worker delivery were checked. Reception on a real device through a push service was also confirmed.
 - Loading older notes (v1.6): notes omitted from the first fetch load toward older ones in several steps with the remaining count decreasing correctly; reactions and retractions on older notes line up; sender checks pass; the invite token cannot read them; in a browser, the load control brings older notes back.
+- Focus mode (v1.7): chat notes and ordinary cards open in focus mode; on wide screens it opens centred with the surroundings dimmed, and on narrow screens it nearly fills the screen; Escape ends editing first and closes on a second press; after reloading, the same card opens in focus mode again and the chat input accepts text.
 - Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
 
 ## 13. 限界と公開記録 / Limitations and publication record
@@ -478,6 +482,7 @@
 
 | Version | Preparation date | Changes / 変更 |
 |---|---|---|
+| 1.7 | 2026-12-08 | 実施形態Aに5（1枚のカードを中央に大きく開き、開いているカードを端末に覚える集中モード）を追加して実装済みとし、検証に追記 / Added item 5 to Embodiment A (focus mode, which opens one card large in the centre and remembers the open card on the device) as implemented, and extended verification |
 | 1.6 | 2026-12-08 | 実施形態Cに8.10（版の範囲で古い追記とその後のイベントを読み込む）を追加して実装済みとし、実施形態Fの提案がなくなったことを記載。プッシュ通知の実機での受信の確認を検証に追記 / Added 8.10 to Embodiment C (loading older notes and the events after them by revision range) as implemented and noted that no proposals remain in Embodiment F; added confirmation of push reception on a real device to verification |
 | 1.5 | 2026-12-08 | 実施形態Cに8.9（版だけを暗号化して送り、端末のService Workerが復号して表示するプッシュ通知）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.9 to Embodiment C (push notifications that send only an encrypted revision and are decrypted and shown by the device's Service Worker) as implemented and removed it from Embodiment F; extended verification and limitations |
 | 1.4 | 2026-12-08 | 実施形態Cに8.8（共有IDと版だけを流す即時の合図）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.8 to Embodiment C (immediate hints carrying only share ID and revision) as implemented and removed it from Embodiment F; extended verification and limitations |

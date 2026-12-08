@@ -6,15 +6,15 @@
 | 項目 / Field | 内容 / Value |
 |---|---|
 | 文書ID / Document ID | TARP-MEMO-TD-001 |
-| 版 / Version | 1.13 — 防衛公開 / Defensive publication |
+| 版 / Version | 1.14 — 防衛公開 / Defensive publication |
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。v1.5：2026-12-08 17:21:58 JST（commit 93bda1e）。v1.6：2026-12-08 17:30:43 JST（commit 671c49b）。v1.7：2026-12-08 21:00:47 JST（commit 092929a）。v1.8：2026-12-08 21:25:07 JST（commit 1379d62）。v1.10：2026-12-08 22:04:12 JST（commit f84fe58）。v1.11：2026-12-08 22:29:28 JST（commit e17f8fb）。v1.12：2026-12-08 22:37:55 JST（commit 0ce4749）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). v1.5: 2026-12-08 17:21:58 JST (commit 93bda1e). v1.6: 2026-12-08 17:30:43 JST (commit 671c49b). v1.7: 2026-12-08 21:00:47 JST (commit 092929a). v1.8: 2026-12-08 21:25:07 JST (commit 1379d62). v1.10: 2026-12-08 22:04:12 JST (commit f84fe58). v1.11: 2026-12-08 22:29:28 JST (commit e17f8fb). v1.12: 2026-12-08 22:37:55 JST (commit 0ce4749). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 22:50:46 JST（commit e5ed9be）。第13節 / See Section 13 |
+| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。v1.5：2026-12-08 17:21:58 JST（commit 93bda1e）。v1.6：2026-12-08 17:30:43 JST（commit 671c49b）。v1.7：2026-12-08 21:00:47 JST（commit 092929a）。v1.8：2026-12-08 21:25:07 JST（commit 1379d62）。v1.10：2026-12-08 22:04:12 JST（commit f84fe58）。v1.11：2026-12-08 22:29:28 JST（commit e17f8fb）。v1.12：2026-12-08 22:37:55 JST（commit 0ce4749）。v1.13：2026-12-08 22:50:46 JST（commit e5ed9be）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). v1.5: 2026-12-08 17:21:58 JST (commit 93bda1e). v1.6: 2026-12-08 17:30:43 JST (commit 671c49b). v1.7: 2026-12-08 21:00:47 JST (commit 092929a). v1.8: 2026-12-08 21:25:07 JST (commit 1379d62). v1.10: 2026-12-08 22:04:12 JST (commit f84fe58). v1.11: 2026-12-08 22:29:28 JST (commit e17f8fb). v1.12: 2026-12-08 22:37:55 JST (commit 0ce4749). v1.13: 2026-12-08 22:50:46 JST (commit e5ed9be). See Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
-| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Aの集中モードはv1.7、OUTLINEのドラッグ＆ドロップ・書き方の選択・削除はv1.8、保留の印・手書き・画像はv1.10、Dの形式の版による古いアプリの同期の拒否はv1.11、Aのペンの接触の扱いと空の新しいカードへの付け足しはv1.12、手書きの用紙はv1.13、Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5、古い追記の読み込みはv1.6）。実施形態Fは提案（子孫ごとの共有、v1.8）/ Embodiments A–E implemented and deployed (focus mode in A added in v1.7, outline drag and drop, writing styles and deletion in v1.8, hold marks, handwriting and images in v1.10, refusing sync from outdated apps by format version in D in v1.11, pen-touch handling and adding to blank new cards in A in v1.12, handwriting paper in A in v1.13, reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5, loading older notes in v1.6); Embodiment F proposed (sharing with descendants, v1.8) |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Aの集中モードはv1.7、OUTLINEのドラッグ＆ドロップ・書き方の選択・削除はv1.8、保留の印・手書き・画像はv1.10、Dの形式の版による古いアプリの同期の拒否はv1.11、Aのペンの接触の扱いと空の新しいカードへの付け足しはv1.12、手書きの用紙はv1.13、開いていた画面の記憶はv1.14、Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5、古い追記の読み込みはv1.6）。実施形態Fは提案（子孫ごとの共有、v1.8）/ Embodiments A–E implemented and deployed (focus mode in A added in v1.7, outline drag and drop, writing styles and deletion in v1.8, hold marks, handwriting and images in v1.10, refusing sync from outdated apps by format version in D in v1.11, pen-touch handling and adding to blank new cards in A in v1.12, handwriting paper in A in v1.13, remembering the open view in A in v1.14, reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5, loading older notes in v1.6); Embodiment F proposed (sharing with descendants, v1.8) |
 
 ## 1. 目的・範囲 / Purpose and scope
 
@@ -28,9 +28,9 @@
 
 ## 2. 由来と状態区分 / Provenance and status categories
 
-**日本語：** 本版は「TARP Memo 技術仕様書」0.25.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+**日本語：** 本版は「TARP Memo 技術仕様書」0.25.1、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
 
-**English:** This edition is based on the "TARP Memo Technical Specification" 0.25.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.25.1, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
 
 | 状態 / Status | 内容 / Content |
 |---|---|
@@ -83,7 +83,7 @@
 
 **日本語：**
 
-1. THINK は論理座標上の付箋を自由に置く画面、OUTLINE は同じカードを親子の階層として並べる画面である。両者は同じカード配列を表示し、変換や複製を行わない。
+1. THINK は論理座標上の付箋を自由に置く画面、OUTLINE は同じカードを親子の階層として並べる画面である。両者は同じカード配列を表示し、変換や複製を行わない。どちらの画面を開いていたかは文書ではなく端末の設定として保存し、読み直したときは同じ画面で開く。ほかの端末には同期しない。
 2. 階層は親カードIDだけで表す。OUTLINE で字下げを変えると親カードIDが変わり、THINK の座標は変えない。THINK では親子を点線で自動的に結ぶ。
 3. 親子とは別に、カード同士を無向のつながりで結べる。つながりの端点はIDの小さい方を先にして正規化し、重複・自己・親子のつながりを作らない。
 4. 操作は「現在の文書＋コマンド → 新しい文書」の純粋関数として表し、IDと時刻をコマンドに含めることで、同じ入力から同じ結果を得る。
@@ -97,7 +97,7 @@
 
 **English:**
 
-1. THINK is a view for freely placing notes in logical coordinates; OUTLINE lists the same cards as a parent–child hierarchy. Both views display the same card array, with no conversion or duplication.
+1. THINK is a view for freely placing notes in logical coordinates; OUTLINE lists the same cards as a parent–child hierarchy. Both views display the same card array, with no conversion or duplication. Which view was open is stored as a device setting, not in the document, and the same view opens on reload; it is not synced to other devices.
 2. Hierarchy is expressed only by the parent card ID. Changing indentation in OUTLINE changes the parent ID without changing THINK coordinates. THINK connects parents and children with dotted lines automatically.
 3. Apart from parent–child relations, cards can be joined by undirected links. Link endpoints are normalized with the smaller ID first, and duplicate, self, or parent–child links are not created.
 4. Operations are pure functions "current document + command → new document"; IDs and times are carried in the command so the same input always yields the same result.
@@ -454,6 +454,7 @@
 - 形式の版（v1.11）：版を付けない同期の要求をサーバーが426で断り、今の版の要求は受け付けること、更新時刻が同じまま手書きと画像が欠けて届いたカードで手書きと画像が保たれること、更新時刻が進んだ取り外しは反映されること、手元の文書で欠けた項目が確認済みの値から戻ること。
 - ペンと空の新しいカード（v1.12）：ペンの接触の開始で既定の動作が取り消され、指の接触では取り消されないこと、作ったばかりの空のカードでメニューを開いてもカードが残り、集中モードで手書きを付けて閉じると残り、何も付けずに閉じると消えること。
 - 手書きの用紙（v1.13）：既定の方眼のときは用紙を保存せず、ほかの用紙は保存・読み直しで残り、知らない用紙は方眼に戻ること、4種類の用紙の切り替えと、ボードでの表示、再読み込みの後も用紙が残ること、形式の版2の同期の要求をサーバーが断ること。
+- 開いていた画面（v1.14）：OUTLINEを開いたまま読み直すとOUTLINEで開き、THINKに戻すとTHINKを覚えること。
 - 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
 
 **English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
@@ -473,6 +474,7 @@
 - Format version (v1.11): the server refuses sync requests without a version with 426 and accepts requests with the current version; a card arriving with the same update time but without handwriting and images keeps them; a removal with an advanced update time is applied; fields missing in the local document are restored from the confirmed value.
 - Pen and blank new cards (v1.12): the default action is cancelled at the start of a pen touch and not for a finger touch; opening the menu on a just-created blank card keeps the card; it stays after handwriting is added in focus mode and is removed when focus mode closes with nothing added.
 - Handwriting paper (v1.13): the default grid is not stored, other papers survive saving and reloading, unknown papers fall back to grid; switching among the four papers, display on the board, and the paper surviving a reload; the server refuses sync requests with format version 2.
+- Open view (v1.14): reloading with OUTLINE open opens OUTLINE, and switching back to THINK is remembered.
 - Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
 
 ## 13. 限界と公開記録 / Limitations and publication record
@@ -556,6 +558,7 @@
 
 | Version | Preparation date | Changes / 変更 |
 |---|---|---|
+| 1.14 | 2026-12-08 | 実施形態Aの1に、開いていた画面を端末の設定として保存し読み直しで復元することを追記して実装済みとし、検証に追記 / Added to item 1 of Embodiment A that the open view is stored as a device setting and restored on reload, as implemented, and extended verification |
 | 1.13 | 2026-12-08 | 実施形態Aの9（手書き）に用紙の選択を追記し、実施形態Dの9.3の5（形式の版）に版3と中の項目の扱いを追記して実装済みとし、検証に追記 / Added paper choice to item 9 (handwriting) of Embodiment A and version 3 and inner fields to item 5 (format version) of 9.3 in Embodiment D as implemented, and extended verification |
 | 1.12 | 2026-12-08 | 実施形態Aの9（手書き）にペンの接触でスクロールさせない扱いを追記し、11（空の新しいカードへの付け足し）を追加して実装済みとし、検証に追記 / Added pen-touch handling that prevents scrolling to item 9 (handwriting) and item 11 (adding to blank new cards) to Embodiment A as implemented, and extended verification |
 | 1.11 | 2026-12-08 | 実施形態Dの9.3に5（形式の版による古いアプリの同期の拒否）と6（欠けた項目の復元）を追加して実装済みとし、検証に追記 / Added items 5 (refusing sync from outdated apps by format version) and 6 (restoring dropped fields) to 9.3 of Embodiment D as implemented, and extended verification |

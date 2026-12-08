@@ -11,7 +11,7 @@
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
 | 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 17:21:58 JST（commit 93bda1e）。第13節 / See Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
 | 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5); Embodiment F proposed |
@@ -435,14 +435,18 @@
 
 **English:** v1.4 was posted at 2026-12-08 17:05:32 JST (commit 3ef903b). As before, the release record was added in a later, separate commit, so the SHA-256 of the current file does not match the value recorded for commit 3ef903b.
 
-| 記録項目 / Record field | v1.0 | v1.1 | v1.2 | v1.3 | v1.4 |
-|---|---|---|---|---|---|
-| 公開日時 / Public release time | 2026-12-08 16:06:19 JST | 2026-12-08 16:24:35 JST | 2026-12-08 16:34:56 JST | 2026-12-08 16:54:52 JST | 2026-12-08 17:05:32 JST |
-| コミット / Commit | 751747b6f24b2bcddaa7d8daa05520282d81a9f2 | 8c417eb8e8c1313a62aae87e1c9ad27e8412c188 | 9f931fef6151ee15ef0035a1ab79f6ee8398396f | ed70ee55853997e7bf0a6244ebbf1b6a6c2a5fc6 | 3ef903b9efde7187bd5af2cf85f52229aee44df3 |
-| 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/751747b6f24b2bcddaa7d8daa05520282d81a9f2/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/8c417eb8e8c1313a62aae87e1c9ad27e8412c188/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/9f931fef6151ee15ef0035a1ab79f6ee8398396f/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/ed70ee55853997e7bf0a6244ebbf1b6a6c2a5fc6/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/3ef903b9efde7187bd5af2cf85f52229aee44df3/tarp-memo.md |
-| SHA-256 | 979e048b90008170153a9ca53cb7b5390bd125797badc42bea68a2a5d0fa9731（commit 751747b時点の本文 / text as of commit 751747b） | 7567fa4d8ce65d5bf6975b25afa976ddb4ffc1cdd6a38f33cea4bd3ff1fc53bb（commit 8c417eb時点の本文 / text as of commit 8c417eb） | 5c684b2a65c2a71bf78711f0aefd540296a76621622b0bc8fd708dabdad89c4d（commit 9f931fe時点の本文 / text as of commit 9f931fe） | 75bcac683843f486444ffc794d1cf9099c8effd2f2b906be4327f57c5ef85561（commit ed70ee5時点の本文 / text as of commit ed70ee5） | a3d38a00e63493d9b9c8544b06ce002efd9ab6e58b430e92d7c15d4a655aebd3（commit 3ef903b時点の本文 / text as of commit 3ef903b） |
-| 公開者 / Publisher | tarp.tokyo | tarp.tokyo | tarp.tokyo | tarp.tokyo | tarp.tokyo |
-| 文書ライセンス / Document license | TARP Tools License | TARP Tools License | TARP Tools License | TARP Tools License | TARP Tools License |
+**日本語：** v1.5は2026-12-08 17:21:58 JSTに掲載した（commit 93bda1e）。これまでと同じく、公開記録は後の別コミットで追記したため、現在のファイルのSHA-256は表のcommit 93bda1e時点の値と一致しない。
+
+**English:** v1.5 was posted at 2026-12-08 17:21:58 JST (commit 93bda1e). As before, the release record was added in a later, separate commit, so the SHA-256 of the current file does not match the value recorded for commit 93bda1e.
+
+| 記録項目 / Record field | v1.0 | v1.1 | v1.2 | v1.3 | v1.4 | v1.5 |
+|---|---|---|---|---|---|---|
+| 公開日時 / Public release time | 2026-12-08 16:06:19 JST | 2026-12-08 16:24:35 JST | 2026-12-08 16:34:56 JST | 2026-12-08 16:54:52 JST | 2026-12-08 17:05:32 JST | 2026-12-08 17:21:58 JST |
+| コミット / Commit | 751747b6f24b2bcddaa7d8daa05520282d81a9f2 | 8c417eb8e8c1313a62aae87e1c9ad27e8412c188 | 9f931fef6151ee15ef0035a1ab79f6ee8398396f | ed70ee55853997e7bf0a6244ebbf1b6a6c2a5fc6 | 3ef903b9efde7187bd5af2cf85f52229aee44df3 | 93bda1e73e722c44457a8b5f7303ccb4731274eb |
+| 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/751747b6f24b2bcddaa7d8daa05520282d81a9f2/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/8c417eb8e8c1313a62aae87e1c9ad27e8412c188/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/9f931fef6151ee15ef0035a1ab79f6ee8398396f/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/ed70ee55853997e7bf0a6244ebbf1b6a6c2a5fc6/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/3ef903b9efde7187bd5af2cf85f52229aee44df3/tarp-memo.md | https://github.com/tarp-tokyo/spec/blob/93bda1e73e722c44457a8b5f7303ccb4731274eb/tarp-memo.md |
+| SHA-256 | 979e048b90008170153a9ca53cb7b5390bd125797badc42bea68a2a5d0fa9731（commit 751747b時点の本文 / text as of commit 751747b） | 7567fa4d8ce65d5bf6975b25afa976ddb4ffc1cdd6a38f33cea4bd3ff1fc53bb（commit 8c417eb時点の本文 / text as of commit 8c417eb） | 5c684b2a65c2a71bf78711f0aefd540296a76621622b0bc8fd708dabdad89c4d（commit 9f931fe時点の本文 / text as of commit 9f931fe） | 75bcac683843f486444ffc794d1cf9099c8effd2f2b906be4327f57c5ef85561（commit ed70ee5時点の本文 / text as of commit ed70ee5） | a3d38a00e63493d9b9c8544b06ce002efd9ab6e58b430e92d7c15d4a655aebd3（commit 3ef903b時点の本文 / text as of commit 3ef903b） | eb39a7a740cbabd28b2d2815087fd5c1ec9a456a1eaabd22cda5b90dde025594（commit 93bda1e時点の本文 / text as of commit 93bda1e） |
+| 公開者 / Publisher | tarp.tokyo | tarp.tokyo | tarp.tokyo | tarp.tokyo | tarp.tokyo | tarp.tokyo |
+| 文書ライセンス / Document license | TARP Tools License | TARP Tools License | TARP Tools License | TARP Tools License | TARP Tools License | TARP Tools License |
 
 ## 14. ライセンスと知的財産 / License and intellectual property
 

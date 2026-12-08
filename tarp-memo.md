@@ -6,15 +6,15 @@
 | 項目 / Field | 内容 / Value |
 |---|---|
 | 文書ID / Document ID | TARP-MEMO-TD-001 |
-| 版 / Version | 1.5 — 防衛公開 / Defensive publication |
+| 版 / Version | 1.6 — 防衛公開 / Defensive publication |
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 17:21:58 JST（commit 93bda1e）。第13節 / See Section 13 |
+| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。v1.5：2026-12-08 17:21:58 JST（commit 93bda1e）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). v1.5: 2026-12-08 17:21:58 JST (commit 93bda1e). See Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
-| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5）。実施形態Fは提案 / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5); Embodiment F proposed |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5、古い追記の読み込みはv1.6）。実施形態Fの提案はすべて実装し、実施形態Cに移した / Embodiments A–E implemented and deployed (reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5, loading older notes in v1.6); all proposals of Embodiment F have been implemented and moved into Embodiment C |
 
 ## 1. 目的・範囲 / Purpose and scope
 
@@ -28,14 +28,14 @@
 
 ## 2. 由来と状態区分 / Provenance and status categories
 
-**日本語：** 本版は「TARP Memo 技術仕様書」0.16.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+**日本語：** 本版は「TARP Memo 技術仕様書」0.17.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
 
-**English:** This edition is based on the "TARP Memo Technical Specification" 0.16.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.17.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
 
 | 状態 / Status | 内容 / Content |
 |---|---|
-| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読、メンバーを外す・招待の停止、以前のやり取りの読み戻し、即時の合図、端末で復号するプッシュ通知）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others, member removal and invite suspension, restoring earlier conversations, immediate hints, push notifications decrypted on the device), D (device sync), E (zoom, minimap, backgrounds) |
-| 提案実施形態 / Proposed embodiments | 実施形態F（古い追記の読み込み）/ Embodiment F (loading older notes) |
+| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋、未読・通知、リアクションと取り消し、相手に見える既読、メンバーを外す・招待の停止、以前のやり取りの読み戻し、即時の合図、端末で復号するプッシュ通知、古い追記の読み込み）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, unread and notifications, reactions and retraction, read receipts visible to others, member removal and invite suspension, restoring earlier conversations, immediate hints, push notifications decrypted on the device, loading older notes), D (device sync), E (zoom, minimap, backgrounds) |
+| 提案実施形態 / Proposed embodiments | なし（実施形態Fの提案はv1.1〜v1.6ですべて実装した。第11節）/ None (all proposals of Embodiment F were implemented in v1.1–v1.6; see Section 11) |
 
 ## 3. 技術分野・課題・概要 / Technical field, problems, and abstract
 
@@ -309,6 +309,24 @@
 6. The server accepts only https endpoints of known push services (it cannot be made to send to arbitrary URLs), and deletes subscriptions the push service reports as gone and those of removed or departed members and ended shares. Subscriptions per share and per member are capped. The server's signing key is created and stored at first start, and the contact given is the service URL rather than a personal address.
 7. Tapping a notification brings the open app to the front and moves to the card. If none is open, the app is opened with a URL carrying the share ID and moves to the card.
 
+### 8.10 古い追記の読み込み / Loading older notes
+
+**日本語：**
+
+1. 初めて取り込むとき、サーバーは版の新しい順に一定数（例：1,000件）までの追記を返し、省いた件数を添える。取り消した追記は取り消しの時点で版が進むため、新しい側に入る。
+2. 端末はチャットの先頭に省いた件数と読み込みの操作を出す。利用者が求めると、端末は手元にある追記の最小の版を示し、それより前の追記を新しい方から一定数（例：300件）まで求める。
+3. サーバーは、その追記と、返した追記の最小の版より後のイベントを返す。リアクションは対象の追記より後に付くため、これで読み込んだ追記へのリアクションがそろう。さらに古い追記の残りの数も返す。作成者と参加者のトークンだけが使え、招待トークンでは使えない。
+4. 端末は、普段の取得と同じ復号と署名の確認（8.2・8.4）を行い、手元の一覧に時刻順に加える。読み込んだ追記は既読の位置より前なので未読に数えない。一覧の上に加えても読んでいた位置が動かないよう、加えた高さだけスクロールの位置をずらす。
+5. サーバーに渡るのは、どの版より前を求めたかだけである。
+
+**English:**
+
+1. On the first fetch, the server returns up to a number of notes (for example 1,000) in descending revision order, with the count of omitted notes. A retracted note's revision advances when it is retracted, so it falls on the newer side.
+2. The device shows the omitted count and a load control at the top of the chat. When the user asks, the device presents the smallest revision among its local notes and requests up to a number of earlier notes (for example 300), newest first.
+3. The server returns those notes and the events after the smallest revision returned. Because reactions are made after their target note, this completes the reactions to the loaded notes. It also returns how many older notes remain. Only creator and participant tokens can use it, not the invite token.
+4. The device decrypts and checks signatures as in normal fetches (8.2, 8.4) and adds the notes to its local list in time order. Loaded notes precede the read position and are not counted as unread. So that the reading position does not move when notes are added above, the scroll position is shifted by the added height.
+5. The server learns only before which revision notes were requested.
+
 ## 9. 実施形態D：アカウント不要の端末間同期（実装） / Embodiment D: account-less device sync (implemented)
 
 ### 9.1 鍵とレコード / Keys and records
@@ -371,13 +389,9 @@
 
 ## 11. 実施形態F：チャットの拡張（提案） / Embodiment F: chat extensions (proposed)
 
-**日本語：**
+**日本語：** v1.0で提案した拡張（相手に見える既読、即時の合図、プッシュ通知、古い追記の読み込み）と、その後に加えた拡張は、v1.6までにすべて実装・本番配信し、実施形態Cの8.4〜8.10に記載した。本版の時点で、未実装の提案実施形態はない。
 
-1. **古い追記の読み込み**：初回の取り込みで省いた古い追記を、版の範囲を指定して段階的に読み込む。
-
-**English:**
-
-1. **Loading older notes**: older notes omitted from the first fetch are loaded step by step by revision range.
+**English:** The extensions proposed in v1.0 (read receipts visible to others, immediate hints, push notifications, loading older notes) and those added later have all been implemented and deployed by v1.6 and are described in 8.4–8.10 of Embodiment C. As of this edition there are no unimplemented proposed embodiments.
 
 ## 12. 検証 / Verification
 
@@ -390,7 +404,8 @@
 - 相手に見える既読（v1.2）：読んだ位置がメンバーレコードで相手に届くこと、位置が変わらなければ送り直さないこと、返事を送るとそれより前を読んだと知らせること、知らせない設定では位置を送らず相手の既読は見られること、ブラウザ二つで相手が読むと自分の最後の追記の下に「既読」が出ること。
 - メンバーを外す・招待の停止・以前のやり取り（v1.3）：外したメンバーは取得も書き込みも拒否され、残るメンバーの一覧から消えること、参加者は人を外せないこと、招待を止めると参加できず戻すと参加できること、ブラウザ二つで外された側のカードが普通のカードに戻ること、書き戻した引用をチャットとして共有し直すと発言（空行を含む）が以前のやり取りとして相手に届き、再び終えると同じ本文に戻ること。
 - 即時の合図（v1.4）：版が進むと共有IDと版だけが届き中身を含まないこと、作成者が終えると「終わった」が届くこと、招待トークンや違うトークンの共有には合図しないこと、外したメンバーは合図の後の取得で拒否されること、1つの接続元からの接続は4本までで切断すると空くこと、ブラウザ二つで相手の送ったメッセージが約0.2秒で表示されること、本番の中継を通しても最初の行が溜められずに届くこと。
-- プッシュ通知（v1.5）：暗号化した中身を、サーバーと別に書いた受け取る側の復号で戻せ、別の端末の鍵では読めないこと、同じ中身でも毎回違う暗号文になること、VAPIDの署名が公開鍵で確かめられること、決まった配送業者以外の宛先を受け付けないこと、書いた人以外の購読にだけ共有IDと版を送り本文を含まないこと、接続を開いている端末には送らないこと、消滅を返された購読・外したメンバーと終わった共有の購読が消えること、Service Workerの処理が端末の鍵で復号して「名前：本文」を作り自分の追記を除くこと、本文を出さない設定と知らない共有では中身のない通知になること。本番で鍵の表と公開鍵の配布、Service Workerの配信を確かめた。配送業者を通した実機での受信は、本版の時点では確かめていない。
+- プッシュ通知（v1.5）：暗号化した中身を、サーバーと別に書いた受け取る側の復号で戻せ、別の端末の鍵では読めないこと、同じ中身でも毎回違う暗号文になること、VAPIDの署名が公開鍵で確かめられること、決まった配送業者以外の宛先を受け付けないこと、書いた人以外の購読にだけ共有IDと版を送り本文を含まないこと、接続を開いている端末には送らないこと、消滅を返された購読・外したメンバーと終わった共有の購読が消えること、Service Workerの処理が端末の鍵で復号して「名前：本文」を作り自分の追記を除くこと、本文を出さない設定と知らない共有では中身のない通知になること。本番で鍵の表と公開鍵の配布、Service Workerの配信を確かめた。実機（配送業者を通した受信）でも、通知が届くことを確かめた。
+- 古い追記の読み込み（v1.6）：初めの取り込みで省いた追記を古い方へ数回に分けて読み込め、残りの数が正しく減ること、古い追記へのリアクションと取り消しがそろうこと、送り主の確認が通ること、招待トークンでは読めないこと、ブラウザで読み込みの操作から古い追記が戻ること。
 - 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
 
 **English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
@@ -402,7 +417,8 @@
 - Read receipts visible to others (v1.2): the read position reaches others through the member record; it is not resent when unchanged; replying reports everything before the reply as read; with the setting off the position is not sent while others' receipts remain visible; in two browsers, "read" appears below one's last note when the other member reads it.
 - Member removal, invite suspension, and earlier conversations (v1.3): a removed member is refused reads and writes and disappears from the remaining member list; participants cannot remove others; with the invite stopped no one can join, and joining works again when it is restored; in two browsers, the removed side's card becomes an ordinary card; re-sharing a written-back quotation as chat delivers its messages (including blank lines) to others as earlier conversation, and ending again yields the same body.
 - Immediate hints (v1.4): when the revision advances, only the share ID and revision arrive, without content; "ended" arrives when the creator ends the share; shares with invite or mismatched tokens get no hints; a removed member is refused on the fetch after the hint; one source can open at most 4 connections and a slot frees when one is closed; in two browsers, a message sent by the other member appears in about 0.2 s; through the production intermediary, the first line arrives without buffering.
-- Push notifications (v1.5): encrypted payloads are recovered by a receiver-side decryption written separately from the server and cannot be read with another device's key; the same payload yields different ciphertext each time; the VAPID signature verifies with the public key; endpoints outside known push services are refused; only subscriptions of members other than the writer receive share ID and revision, without text; devices with the connection open receive nothing; subscriptions reported gone, of removed members, and of ended shares are deleted; the Service Worker logic decrypts with on-device keys to build "name: text" and excludes its own notes; the hide-text setting and unknown shares produce a content-free notification. In production, the key table, public-key endpoint, and Service Worker delivery were checked. Reception on real devices through push services had not been checked as of this edition.
+- Push notifications (v1.5): encrypted payloads are recovered by a receiver-side decryption written separately from the server and cannot be read with another device's key; the same payload yields different ciphertext each time; the VAPID signature verifies with the public key; endpoints outside known push services are refused; only subscriptions of members other than the writer receive share ID and revision, without text; devices with the connection open receive nothing; subscriptions reported gone, of removed members, and of ended shares are deleted; the Service Worker logic decrypts with on-device keys to build "name: text" and excludes its own notes; the hide-text setting and unknown shares produce a content-free notification. In production, the key table, public-key endpoint, and Service Worker delivery were checked. Reception on a real device through a push service was also confirmed.
+- Loading older notes (v1.6): notes omitted from the first fetch load toward older ones in several steps with the remaining count decreasing correctly; reactions and retractions on older notes line up; sender checks pass; the invite token cannot read them; in a browser, the load control brings older notes back.
 - Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
 
 ## 13. 限界と公開記録 / Limitations and publication record
@@ -458,6 +474,7 @@
 
 | Version | Preparation date | Changes / 変更 |
 |---|---|---|
+| 1.6 | 2026-12-08 | 実施形態Cに8.10（版の範囲で古い追記とその後のイベントを読み込む）を追加して実装済みとし、実施形態Fの提案がなくなったことを記載。プッシュ通知の実機での受信の確認を検証に追記 / Added 8.10 to Embodiment C (loading older notes and the events after them by revision range) as implemented and noted that no proposals remain in Embodiment F; added confirmation of push reception on a real device to verification |
 | 1.5 | 2026-12-08 | 実施形態Cに8.9（版だけを暗号化して送り、端末のService Workerが復号して表示するプッシュ通知）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.9 to Embodiment C (push notifications that send only an encrypted revision and are decrypted and shown by the device's Service Worker) as implemented and removed it from Embodiment F; extended verification and limitations |
 | 1.4 | 2026-12-08 | 実施形態Cに8.8（共有IDと版だけを流す即時の合図）を追加して実装済みとし、実施形態Fから外す。検証と限界を追記 / Added 8.8 to Embodiment C (immediate hints carrying only share ID and revision) as implemented and removed it from Embodiment F; extended verification and limitations |
 | 1.3 | 2026-12-08 | 実施形態Cに8.6（作成者によるメンバーの除外と招待の停止）と8.7（書き戻した引用を以前のやり取りとして読み戻す）を追加し、8.1に吹き出しの形、実施形態Eにカードの大きさと本文のスクロールを追記。検証と限界を追記 / Added 8.6 (member removal and invite suspension by the creator) and 8.7 (restoring written-back quotations as earlier conversation) to Embodiment C, the balloon shape to 8.1, and card size with in-card scrolling to Embodiment E; extended verification and limitations |

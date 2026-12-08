@@ -1,0 +1,312 @@
+# TARP Memo — 技術開示書 / Technical Disclosure
+
+**アカウント不要の付箋ボードにおける、カード単位の端末間暗号化共有・署名付きチャット付箋・端末間同期**  
+**Account-less Sticky-Note Board with Per-Card End-to-End Encrypted Sharing, Signed Chat Notes, and Device Sync**
+
+| 項目 / Field | 内容 / Value |
+|---|---|
+| 文書ID / Document ID | TARP-MEMO-TD-001 |
+| 版 / Version | 1.0 — 防衛公開 初版 / Defensive publication, first edition |
+| 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
+| 著者・公開者 / Author and publisher | tarp.tokyo |
+| 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
+| 本版の実際の公開日時 / Actual public release time of this version | 掲載後に第13節へ記録する / Recorded in Section 13 after posting |
+| 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
+| 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み）。実施形態Fは提案 / Embodiments A–E implemented and deployed; Embodiment F proposed |
+
+## 1. 目的・範囲 / Purpose and scope
+
+**日本語：** 本書はTARP Memoの技術構成と具体的な実施形態を、防衛公開に使用できる形で記録する。開示する内容は次のとおり：一つの文書をカード画面（THINK）と階層画面（OUTLINE）の二つで扱う端末内保存の付箋ボード、アカウントを使わずURLの断片に鍵を置くカード単位の端末間暗号化共有、共有鍵を全員が持つ集団の中で送信者を確かめる署名付きのチャット付箋と未読の扱い、レコード単位で暗号化してマージするアカウント不要の端末間同期、およびこれらの提案的な拡張。
+
+**English:** This document records the technical arrangement and concrete embodiments of TARP Memo in a form intended for defensive publication. It discloses: a locally stored sticky-note board that handles one document through a card canvas (THINK) and a hierarchy view (OUTLINE); account-less, per-card end-to-end encrypted sharing that places the key in the URL fragment; signed chat notes that verify the sender within a group whose members all hold the shared key, together with unread handling; account-less device sync that encrypts and merges per record; and proposed extensions of these.
+
+**日本語：** 防衛公開は技術内容を公衆に利用可能とすることを目的とするが、先行技術としての扱いは公開時期・開示内容・法域・評価対象の請求項に依存する。本書は新規性、特許性、非侵害、他者による特許取得の全面的な阻止を保証しない。公開は自己の将来の特許出願にも影響し得る。公開と、著作権・ソフトウェア・素材の利用許諾は別であり、本書の利用条件は第14節のTARP Tools Licenseに従う。
+
+**English:** Defensive publication aims to make technical information available to the public, but its treatment as prior art depends on timing, disclosure content, jurisdiction, and the claims being evaluated. This document does not guarantee novelty, patentability, non-infringement, or prevention of all later patents. Publication may also affect the originator's own future patent applications. Public disclosure is distinct from licensing of copyright, software, or assets; use of this document is governed by the TARP Tools License in Section 14.
+
+## 2. 由来と状態区分 / Provenance and status categories
+
+**日本語：** 本版は「TARP Memo 技術仕様書」0.11.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.11.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+
+| 状態 / Status | 内容 / Content |
+|---|---|
+| 実装・本番配信済み / Implemented and deployed | 実施形態A（ボードと二つの画面）、B（カード単位の暗号化共有）、C（署名付きチャット付箋と未読・通知の段階1・2）、D（端末間同期）、E（ズーム・ミニマップ・背景）/ Embodiments A (board and two views), B (per-card encrypted sharing), C (signed chat notes, stages 1–2 including unread and notifications), D (device sync), E (zoom, minimap, backgrounds) |
+| 提案実施形態 / Proposed embodiments | 実施形態F（リアクション・取り消し・相手に見える既読・即時の合図・プッシュ通知）/ Embodiment F (reactions, retraction, read receipts visible to others, immediate hints, push notifications) |
+
+## 3. 技術分野・課題・概要 / Technical field, problems, and abstract
+
+**日本語：** 技術分野は、ブラウザで動く個人用メモ、端末間暗号化（E2EE）、グループでのメッセージ、オフライン優先の同期である。既存の構成には次の課題がある。
+
+- 共有や同期のためにアカウント（メールアドレス等）を作らせると、書き始めるまでの障壁が大きく、運営者が個人情報を持つことになる。
+- 共有を文書・フォルダ単位で行うと、一枚のメモだけを渡したい場面で余計な内容まで渡る。
+- 複数人が同じ対称鍵を持つ暗号化では、鍵だけでは「誰が書いたか」を証明できず、参加者の誰でも他人の名前で書き込める。
+- 端末間同期を文書単位の上書きで行うと、別々の端末での編集が失われる。暗号化したまま同期すると、サーバーで差分の統合ができない。
+- 未読の判定に送り手の時計を使うと、時計のずれで未読を取りこぼす。
+
+**English:** The technical field covers browser-based personal notes, end-to-end encryption (E2EE), group messaging, and offline-first synchronization. Existing arrangements have the following problems:
+
+- Requiring an account (such as an e-mail address) for sharing or sync raises the barrier to start writing and makes the operator hold personal data.
+- Sharing at document or folder granularity sends more than intended when only one note should be handed over.
+- When several people hold the same symmetric key, the key alone cannot prove who wrote something, so any participant can write under another person's name.
+- Syncing by overwriting whole documents loses edits made on different devices; syncing while encrypted prevents the server from merging differences.
+- Using the sender's clock to decide what is unread misses messages when clocks drift.
+
+**日本語：** 開示する構成では、文書を端末内に保存し、カード一枚ごとに乱数の内容鍵を作ってURLの断片（`#`以降）に置き、サーバーには暗号文と、鍵から一方向に導いた招待トークンのハッシュだけを渡す。チャット付箋では、内容鍵とは別にメンバーごとの署名鍵を持たせ、サーバーがトークンから記録した送信者と、暗号文の中の送信者と署名の三つが一致するものだけを本人の発言とする。端末間同期では、文書をカード・つながり・資格情報などのレコードに分け、レコードIDも鍵付きハッシュで隠したうえで、端末側で三方向マージを行う。
+
+**English:** In the disclosed arrangement, the document is stored on the device; for each card a random content key is created and placed in the URL fragment (after `#`), and the server receives only ciphertext and the hash of an invite token derived one-way from the key. For chat notes, each member holds a signing key separate from the content key, and a message is attributed to a member only when three things agree: the sender recorded by the server from the token, the sender stated inside the ciphertext, and the signature. For device sync, the document is split into records (cards, links, credentials and so on), record IDs are hidden with a keyed hash, and devices perform three-way merges themselves.
+
+## 4. システム構成 / System architecture
+
+**日本語：**
+
+- クライアント：ブラウザ上の単一ページアプリ。保存は IndexedDB（文書・メタ情報・共有の資格情報・同期の設定と確認済みの値）。暗号と署名はブラウザ標準の Web Crypto API。
+- サーバー：同一オリジンの `/api/*` に置く一台の Node.js（Hono）と SQLite。暗号文・トークンのハッシュ・版番号だけを保存する。
+- 配信：静的ファイルとAPIを同じホストから配り、Content-Security-Policy で外部のスクリプト・画像・通信を読み込めないようにする。
+
+**English:**
+
+- Client: a single-page application in the browser. Storage is IndexedDB (documents, metadata, share credentials, sync settings and confirmed values). Encryption and signing use the browser's standard Web Crypto API.
+- Server: one Node.js (Hono) process with SQLite at same-origin `/api/*`. It stores only ciphertext, token hashes, and revision numbers.
+- Delivery: static files and the API are served from the same host, and a Content-Security-Policy prevents loading external scripts, images, or connections.
+
+## 5. データモデル / Data model
+
+**日本語：** 文書はカードの配列とつながりの配列を持つ。カードは本文（Markdown）、THINK上の座標と大きさ、色、親カードID（階層の唯一の正本）、同じ親の中での並び順（分数インデックスのキー）、生成順を持つ。共有中のカードは、共有の参照（共有ID・役割・状態・確認済みの内容 `base`・端末の最新の内容 `state`・追記・メンバー・既読の位置）を持つ。秘密情報（トークン・内容鍵・署名鍵）は文書と別のストアに置く。
+
+**English:** A document holds an array of cards and an array of links. A card holds its text (Markdown), position and size on THINK, colour, parent card ID (the single source of hierarchy), an order key among siblings (a fractional-indexing key), and a creation sequence. A shared card holds a share reference (share ID, role, status, confirmed content `base`, the device's latest content `state`, notes, members, and read position). Secrets (tokens, content keys, signing keys) are kept in a store separate from the document.
+
+## 6. 実施形態A：一つの文書の二つの画面（実装） / Embodiment A: two views of one document (implemented)
+
+**日本語：**
+
+1. THINK は論理座標上の付箋を自由に置く画面、OUTLINE は同じカードを親子の階層として並べる画面である。両者は同じカード配列を表示し、変換や複製を行わない。
+2. 階層は親カードIDだけで表す。OUTLINE で字下げを変えると親カードIDが変わり、THINK の座標は変えない。THINK では親子を点線で自動的に結ぶ。
+3. 親子とは別に、カード同士を無向のつながりで結べる。つながりの端点はIDの小さい方を先にして正規化し、重複・自己・親子のつながりを作らない。
+4. 操作は「現在の文書＋コマンド → 新しい文書」の純粋関数として表し、IDと時刻をコマンドに含めることで、同じ入力から同じ結果を得る。
+
+**English:**
+
+1. THINK is a view for freely placing notes in logical coordinates; OUTLINE lists the same cards as a parent–child hierarchy. Both views display the same card array, with no conversion or duplication.
+2. Hierarchy is expressed only by the parent card ID. Changing indentation in OUTLINE changes the parent ID without changing THINK coordinates. THINK connects parents and children with dotted lines automatically.
+3. Apart from parent–child relations, cards can be joined by undirected links. Link endpoints are normalized with the smaller ID first, and duplicate, self, or parent–child links are not created.
+4. Operations are pure functions "current document + command → new document"; IDs and times are carried in the command so the same input always yields the same result.
+
+## 7. 実施形態B：カード単位の端末間暗号化共有（実装） / Embodiment B: per-card end-to-end encrypted sharing (implemented)
+
+### 7.1 鍵とURL / Keys and URL
+
+**日本語：**
+
+1. 作成者の端末が共有ID（128bitの乱数）と内容鍵（AES-GCMの256bit鍵）を作る。共有URLは `/s/<共有ID>#k=<内容鍵>` で、内容鍵はURLの断片にあるためブラウザはサーバーへ送らない。
+2. 招待トークンを、内容鍵を入力鍵、共有IDを塩、固定の文字列を情報とするHKDF-SHA256で導く。サーバーには招待トークンのSHA-256だけを登録する。URLに秘密を二つ並べずに済み、サーバーは招待トークンから内容鍵を逆算できない。
+3. 受け取った人は、URLから内容鍵を読み、招待トークンを導いて内容を取得・復号し、プレビューを見たうえで参加する。参加するとサーバーが参加トークン（256bitの乱数）を発行し、ハッシュだけを保存する。参加の後、アドレスバーと履歴から断片を消す。
+
+**English:**
+
+1. The creator's device creates a share ID (128-bit random) and a content key (256-bit AES-GCM key). The share URL is `/s/<shareId>#k=<contentKey>`; because the content key is in the fragment, the browser does not send it to the server.
+2. An invite token is derived with HKDF-SHA256 using the content key as input keying material, the share ID as salt, and a fixed string as info. Only the SHA-256 of the invite token is registered with the server. This avoids placing two secrets in the URL, and the server cannot recover the content key from the invite token.
+3. The recipient reads the content key from the URL, derives the invite token, fetches and decrypts the content, and joins after viewing a preview. On joining, the server issues a participant token (256-bit random) and stores only its hash. After joining, the fragment is removed from the address bar and history.
+
+### 7.2 要素単位の暗号化 / Element-level encryption
+
+**日本語：**
+
+1. カードの本文と、本文中のチェックボックス行から取り出したタスクを、別々の要素として暗号化する。追記（チャットのメッセージ）も要素である。
+2. 各要素は AES-256-GCM で暗号化し、追加認証データに「形式の版・共有ID・要素の種類・要素ID」を入れる。種類は本文・タスク・作成者の追記・参加者の追記・メンバーレコードを区別する。これにより、暗号文を別の共有・別の要素・別の書き手の区分へ差し替えると復号に失敗する。
+3. 共有ごとに一本の版番号を持ち、どの要素が変わっても一つ進める。要素には最後に変わった版を記録し、クライアントは「この版より後に変わったもの」だけを受け取る。削除したタスクは墓標として差分で伝える。
+
+**English:**
+
+1. The card body and the tasks extracted from checkbox lines in the body are encrypted as separate elements. Notes (chat messages) are elements too.
+2. Each element is encrypted with AES-256-GCM, with additional authenticated data of "format version, share ID, element kind, element ID". Kinds distinguish body, task, creator's note, participant's note, and member record. Moving a ciphertext to another share, element, or author category therefore fails decryption.
+3. Each share has one revision counter, advanced whenever any element changes. Each element records the revision at which it last changed, and clients receive only what changed after a given revision. Deleted tasks are conveyed in the difference as tombstones.
+
+### 7.3 未送信の変更を文書の中の差分として持つ / Pending changes as a difference inside the document
+
+**日本語：** 送信待ちの操作を別の送信待ち行列に置かず、共有カードの中に「サーバーで確認済みの内容 `base`」と「端末の最新の内容 `state`」を持ち、その差分を未送信の変更とみなす。差分は文書と一緒に保存されるため、オフラインの間やタブを閉じても失われない。サーバーから差分が届いたら、端末で変えていない要素はサーバーの値に、変えた要素は端末の値にする三方向の取り込みを行う。各操作には変更内容から作る冪等キーを付け、応答が失われた再送が二重に適用されないようにする。
+
+**English:** Instead of a separate outbox queue, a shared card holds "the content confirmed by the server, `base`" and "the device's latest content, `state`", and their difference is treated as the unsent change. Because the difference is saved with the document, it survives offline periods and closed tabs. When a difference arrives from the server, a three-way merge takes the server's value for elements the device did not change and the device's value for those it did. Each operation carries an idempotency key derived from its content, so a retry after a lost response is not applied twice.
+
+### 7.4 権限と終了 / Permissions and ending
+
+**日本語：** 本文の変更とタスクの追加・削除は作成者だけ、タスクのチェックと追記は参加者もできる。サーバーはトークンから役割を決めてこれを強制する。作成者が共有をやめると、サーバーは暗号文をその場で消してIDと終了記録だけを残し、各端末は共有の内容と追記（チャットでは名前付きの発言）を引用として本文に書き戻した普通のカードにする。
+
+**English:** Only the creator can change the body or add and delete tasks; participants can also check tasks and write notes. The server determines the role from the token and enforces this. When the creator ends sharing, the server deletes the ciphertext immediately, keeping only the ID and an end record, and each device turns the card into an ordinary card with the shared content and notes (named messages for chats) written back into the body as quotations.
+
+## 8. 実施形態C：署名付きのチャット付箋（実装） / Embodiment C: signed chat notes (implemented)
+
+### 8.1 付箋の種類 / Note kind
+
+**日本語：** 共有カードの本文の平文に「種類」を持たせ、作成者が「カード」と「チャット」を切り替える。種類は暗号文の中にあるためサーバーには分からず、全員の端末に同じ見た目で届く。チャットでは、追記を吹き出し（自分は右、他人は左）として付箋の中に表示し、入力欄を付箋の下に置く。THINK では話題ごとのチャット付箋をボードに並べ、OUTLINE では直近の数件と入力欄を項目の下に出す。
+
+**English:** The plaintext of a shared card's body carries a "kind", which the creator switches between "card" and "chat". Because the kind is inside the ciphertext, the server cannot see it, and every device renders it the same way. In chat, notes are shown as bubbles inside the note (own on the right, others on the left), with the input at the bottom of the note. THINK lays out one chat note per topic on the board; OUTLINE shows the latest few messages and an input under the item.
+
+### 8.2 メンバーと署名 / Members and signatures
+
+**日本語：**
+
+1. 各メンバー（作成者・参加者）は ECDSA P-256 の鍵ペアを作り、秘密鍵を自分の資格情報と一緒に端末に保存する。
+2. メンバーIDは、作成者が固定値、参加者が参加時にサーバーが発行する128bitの値である。メンバーは、表示名と公開鍵を内容鍵で暗号化した「メンバーレコード」をサーバーに置く。サーバーは、トークンの持ち主が自分のメンバーIDのレコードだけを書き換えられるようにする。
+3. 追記を送るとき、「共有ID・追記ID・メンバーID・作成時刻・本文」に対する署名と自分のメンバーIDを暗号文の中に入れる。メンバーIDを署名対象に含めるため、他人の署名付き追記を自分の名義に付け替えられない。
+4. サーバーは追記を受け付けるとき、トークンから決まるメンバーIDを記録し、取得の応答で返す。
+5. 受け取った端末は、(a) サーバーが記録したメンバーID、(b) 暗号文の中のメンバーID、(c) そのメンバーの公開鍵による署名の検証、の三つがそろったときだけ、その追記をそのメンバーの発言として名前付きで表示する。いずれかが合わないものは「確認できない送信者」と表示する。
+6. 署名もメンバーIDも持たない追記（署名に対応する前の版から書かれたもの）は、名前を出さずに「作成者」「参加者」の区分だけで表示する。名前を名乗れないため、なりすましにはならず、古い版と混在できる。
+7. 表示名は自由に名乗れるため、メンバーの印の色を公開鍵から決め、鍵の指紋を表示できるようにする。同じ名前を名乗る別人を見分けられる。
+
+**English:**
+
+1. Each member (creator or participant) creates an ECDSA P-256 key pair and stores the private key on the device together with its credentials.
+2. The member ID is a fixed value for the creator and a 128-bit value issued by the server at join time for participants. Each member places on the server a "member record" containing a display name and public key, encrypted with the content key. The server lets a token holder rewrite only the record for its own member ID.
+3. When sending a note, the device puts its member ID and a signature over "share ID, note ID, member ID, creation time, text" inside the ciphertext. Because the member ID is signed, another person's signed note cannot be re-attributed to oneself.
+4. On accepting a note, the server records the member ID determined by the token and returns it in fetch responses.
+5. A receiving device shows a note as a named message of a member only when (a) the member ID recorded by the server, (b) the member ID inside the ciphertext, and (c) verification of the signature with that member's public key all agree. Otherwise the note is shown as from an "unverifiable sender".
+6. Notes with neither a signature nor a member ID (written by versions before signatures) are shown only by category, "creator" or "participant", without a name. Since no name can be claimed this way, it does not enable impersonation, and old and new versions can coexist.
+7. Because display names can be chosen freely, the colour of a member's mark is derived from the public key and a key fingerprint can be shown, so different people using the same name can be told apart.
+
+### 8.3 未読と通知 / Unread state and notifications
+
+**日本語：**
+
+1. 既読の位置を、送り手の時刻ではなくサーバーが追記に付けた版番号で持つ。未読は「既読の位置より新しい版の、自分以外の追記」である。端末の時計のずれに影響されず、同じ人の複数の端末でも同じ物差しで比べられる。
+2. 既読の位置を持たない共有（古い版のもの、初めて取り込んだもの）は、今ある追記を既読として始める。参加したときは、プレビューで見た追記を既読にする。
+3. 追記の一覧が画面に一定割合以上入り、タブが前面でフォーカスがあるまま一定時間（例：1秒）たったら既読にする。折りたたんだ一覧は開くまで既読にしない。
+4. 未読の数を付箋と階層画面の項目にバッジで出し、ボード全体の縮図（ミニマップ）に未読のある付箋の点を出す。
+5. 新しい未読が届いたとき、タブが表示されていて、その付箋が画面に見えていない場合だけ、右上に短い通知を出す。押すとその付箋へ表示を移す。同じ付箋の続報は一つにまとめ、既読になった付箋の通知は消す。タブのタイトルの先頭とアプリのアイコン（対応する環境）に未読の合計を出す。
+6. 付箋ごとに通知を止められる。止めた付箋は、バッジを目立たない色で出し、通知・タイトル・アイコンの数には数えない。
+7. 既読の位置は端末の中と、本人の端末間同期の中だけにあり、相手やサーバーには送らない。
+
+**English:**
+
+1. The read position is kept as the revision number the server assigned to notes, not the sender's time. Unread notes are "notes by others with a revision newer than the read position". This is unaffected by clock drift and comparable on the same person's multiple devices.
+2. A share without a read position (from older versions, or imported for the first time) starts with existing notes marked read. On joining, notes seen in the preview are marked read.
+3. Notes are marked read when the list is at least a set fraction on screen, the tab is in front and focused, and a set time (for example one second) has passed. A collapsed list is not marked read until opened.
+4. The unread count is shown as a badge on the note and on the hierarchy item, and the board overview (minimap) shows a dot on notes with unread messages.
+5. When new unread notes arrive, a short notification appears at the top right only if the tab is visible and that note is not on screen; pressing it moves the view to the note. Follow-ups for the same note are merged, and notifications for notes that become read are removed. The total unread count is shown at the start of the tab title and on the app icon where supported.
+6. Notifications can be turned off per note. Such notes show the badge in a subdued colour and are not counted in notifications, title, or icon.
+7. The read position exists only on the device and in the person's own device sync; it is not sent to other members or the server.
+
+## 9. 実施形態D：アカウント不要の端末間同期（実装） / Embodiment D: account-less device sync (implemented)
+
+### 9.1 鍵とレコード / Keys and records
+
+**日本語：**
+
+1. 同期を始める端末が、同期スペースID（128bit）と同期鍵（256bit）を作る。同期鍵からHKDFで暗号化用の鍵とレコードID用の鍵を導く。
+2. 文書を「メタ情報・カード一枚・つながり一本・共有の資格情報一件・端末名」のレコードに分ける。レコードIDは、平文のキー（例：カードID）にレコードID用の鍵でHMACをかけた値の先頭128bitで、サーバーにはカードIDも見えない。
+3. レコードの平文を一定の単位（例：256バイト）まで埋めてから、AES-256-GCM で暗号化する。追加認証データに同期スペースIDとレコードIDを入れる。
+4. サーバーはレコードごとに版を持ち、送られた確認済みの版が今の版と違えば受け付けずに今の値を返す（楽観的な同時実行制御）。
+
+**English:**
+
+1. The device starting sync creates a sync-space ID (128 bits) and a sync key (256 bits). An encryption key and a record-ID key are derived from the sync key with HKDF.
+2. The document is split into records: metadata, one card, one link, one share credential, and a device name. A record ID is the first 128 bits of an HMAC of the plaintext key (for example a card ID) under the record-ID key, so the server cannot see even card IDs.
+3. Record plaintext is padded to a fixed unit (for example 256 bytes) and encrypted with AES-256-GCM, with the sync-space ID and record ID as additional authenticated data.
+4. The server keeps a revision per record; if the confirmed revision sent by a device differs from the current one, the write is refused and the current value returned (optimistic concurrency).
+
+### 9.2 端末をつなぐ / Pairing devices
+
+**日本語：** 発行する端末が一回限りの秘密を作り、そのハッシュだけをサーバーに登録する。つなぐリンクは `/d/<同期スペースID>#p=<秘密>.<同期鍵>` で、断片はサーバーに送られない。リンクは短い期限（例：10分）で一回だけ使え、使われたら発行した端末に知らせる。リンクは端末の中で二次元コードにもする。端末の一覧から、紛失した端末のトークンを無効にできる。
+
+**English:** The issuing device creates a one-time secret and registers only its hash with the server. The pairing link is `/d/<syncSpaceId>#p=<secret>.<syncKey>`, and the fragment is not sent to the server. The link expires quickly (for example ten minutes), can be used once, and its use is reported to the issuing device. The link is also rendered as a two-dimensional code on the device. A lost device's token can be revoked from the device list.
+
+### 9.3 端末側のマージ / Merging on the device
+
+**日本語：**
+
+1. 各端末は、レコードごとに「最後にサーバーと一致した値（base）」を保存し、手元の値との差を未送信の変更とする。
+2. 届いたレコードを、base・手元・相手の三方向でマージする。カード本文が両方で変わったときは手元の本文を別の「競合の控え」カードとして残し、どちらの内容も失わない。本文以外の項目は更新時刻の新しい方を採る。編集は削除に勝つ。
+3. 共有の資格情報もレコードとして運ぶため、どの端末からでもカードの共有を続けられる。共有の項目のうち、共有サーバーから取れるもの（版の進み具合・参加人数・送信済みの追記・メンバー）は運ばず、各端末で取り直す。既読の位置は二台の大きい方を採る。チャットの表示名は更新時刻の新しい方を採る。
+4. 送信の前に文書を保存し、マージの後は文書を保存してから base を保存する。途中で止まっても、次回の差分計算で回復できる。
+
+**English:**
+
+1. Each device stores, per record, "the last value known to match the server (base)", and the difference from the local value is the unsent change.
+2. Incoming records are merged three ways: base, local, and remote. When a card's text changed on both sides, the local text is kept as a separate "conflict copy" card so neither is lost. Other fields take the side with the newer update time. An edit beats a deletion.
+3. Share credentials are carried as records, so sharing can continue from any device. Share fields obtainable from the share server (revision progress, participant count, sent notes, members) are not carried; each device fetches them again. The read position takes the larger of two devices; the chat display name takes the newer.
+4. The document is saved before sending; after merging, the document is saved before the base. If interrupted, the next difference computation recovers.
+
+## 10. 実施形態E：無限のボードの表示（実装） / Embodiment E: displaying an unbounded board (implemented)
+
+**日本語：**
+
+1. カードを持つ層に `translate(tx, ty) scale(s)` をかけ、拡大率を一定の範囲（例：20〜200%）に制限する。座標は負の値も含めて一定の上限（例：±1,000,000）まで置ける。
+2. ホイールは移動、修飾キー付きのホイールとピンチは拡大縮小、空白のドラッグは移動とする。移動のあとのクリックはカードに届けない。
+3. カードが一定数（例：150枚）を超えたら、表示範囲の外にあるカードを描かない。
+4. 縮図（ミニマップ）は全体の範囲と今の表示範囲を描き、押した・引いた位置へ移る。引いている間は縮図の範囲を固定し、枠の動きで縮図が伸び縮みしないようにする。未読のある付箋に点を出す。
+5. 背景（方眼・ドット・横罫・無地・画像）を端末ごとに選べる。方眼などは表示の拡大率と移動に合わせて間隔と位置を変える。画像は端末の中で縮小してから保存し、サーバーに送らない。
+
+**English:**
+
+1. The card layer is transformed with `translate(tx, ty) scale(s)`, with the scale limited to a range (for example 20–200%). Coordinates, including negative ones, can reach a limit (for example ±1,000,000).
+2. The wheel pans, the wheel with a modifier key and pinch zoom, and dragging blank space pans. A click after panning is not delivered to cards.
+3. Above a number of cards (for example 150), cards outside the visible range are not drawn.
+4. The overview (minimap) draws the whole extent and the current view and moves to where it is pressed or dragged. While dragging, the overview's extent is frozen so it does not resize with the frame. Notes with unread messages get a dot.
+5. Backgrounds (grid, dots, ruled lines, plain, image) are chosen per device. Grids and similar patterns change spacing and position with zoom and pan. Images are downscaled on the device before saving and are not sent to the server.
+
+## 11. 実施形態F：チャットの拡張（提案） / Embodiment F: chat extensions (proposed)
+
+**日本語：**
+
+1. **リアクションと取り消し**：追記とは別の「イベント」として、絵文字のリアクション（決まった数種類、付ける・外す）と自分の追記の取り消しを、内容鍵で暗号化し署名して送る。サーバーはイベントの中身を区別できない。
+2. **相手に見える既読**：メンバーレコードに「読んだ最後の版」を入れて送る。送らない設定を持ち、送らない人も他人の既読は見られる。
+3. **即時の合図**：サーバーから「共有IDと版」だけを流し続ける接続を張り、合図を受けたら通常の差分取得を行う。暗号の仕組みは変えない。接続できない間は短い間隔の確認に戻る。
+4. **プッシュ通知**：利用者が付箋ごとに有効にし、サーバーは共有IDと版だけの合図を送る。端末の Service Worker が端末内の鍵で暗号文を取得・復号して、名前と本文の冒頭を表示する。本文を出さない設定も持つ。運営者とプッシュの配送業者に本文は渡らない。
+5. **古い追記の読み込み**：初回の取り込みで省いた古い追記を、版の範囲を指定して段階的に読み込む。
+
+**English:**
+
+1. **Reactions and retraction**: separate "events" carry emoji reactions (a fixed small set, add or remove) and retraction of one's own notes, encrypted with the content key and signed. The server cannot distinguish event contents.
+2. **Read receipts visible to others**: the member record carries "the last revision read". A setting disables sending; those who disable it can still see others' receipts.
+3. **Immediate hints**: a long-lived connection from the server streams only "share ID and revision"; on a hint the device performs the normal difference fetch. The encryption scheme is unchanged. While the connection is unavailable, the device falls back to short-interval checks.
+4. **Push notifications**: enabled per note by the user; the server sends only a share-ID-and-revision hint. The device's Service Worker fetches and decrypts the ciphertext with on-device keys and shows the name and the start of the text, with a setting to hide the text. Neither the operator nor the push delivery provider receives the text.
+5. **Loading older notes**: older notes omitted from the first fetch are loaded step by step by revision range.
+
+## 12. 検証 / Verification
+
+**日本語：** 次を自動テスト（メモリ上のSQLiteと本物のAPIを使う結合テストを含む）とブラウザ二つでの確認、本番のAPIでの往復で確かめた。
+
+- 共有：権限の強制、DBに平文・内容鍵・招待トークンが残らないこと、共有の終了後に取得・更新できないこと、冪等キーでの再送。
+- チャット：三人のやり取りが全員に同じ名前・順番で届くこと、作成者の名義をかたった追記と署名と異なる本文の追記が「確認できない送信者」になること、署名のない古い追記が区分で表示されること、DBに名前と本文の平文が残らないこと、初回の取り込みの件数の上限。
+- 未読：既読の位置より新しい他人の追記だけを数えること、自分の追記と送信待ちを数えないこと、端末間同期で既読の位置が大きい方になること、画面に表示すると既読になりタイトル・バッジ・縮図の点が消えること、付箋が画面外のときだけ通知が出ること。
+- 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
+
+**English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
+
+- Sharing: enforcement of permissions; no plaintext, content key, or invite token in the database; no fetch or update after ending; retries with idempotency keys.
+- Chat: three members' messages reach everyone with the same names and order; notes claiming the creator's identity and notes whose text differs from the signed text are shown as from an "unverifiable sender"; unsigned old notes are shown by category; no plaintext names or texts in the database; the cap on the first fetch.
+- Unread: only others' notes newer than the read position are counted; own and pending notes are not; device sync takes the larger read position; displaying the note marks it read and clears the title, badge, and minimap dot; notifications appear only when the note is off screen.
+- Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
+
+## 13. 限界と公開記録 / Limitations and publication record
+
+**日本語：** ウェブアプリの端末間暗号化は、配信されるJavaScriptが正しいことを前提とする。共有リンクは内容鍵そのものを含み、リンクを持つ人は読める。共有をやめても、参加者の端末に残る内容と鍵は消せない。内容鍵は共有の間変わらず、前方秘匿性はない。サーバーには接続元のIPアドレス、ID、暗号文の大きさ・件数・時刻が見える。端末内の保存は暗号化しない。表示名は本人確認ではなく、署名が示すのは同じ鍵の持ち主が書いたことである。
+
+**English:** End-to-end encryption in a web application assumes the delivered JavaScript is correct. A share link contains the content key itself, so anyone holding it can read. Ending a share cannot erase content and keys remaining on participants' devices. The content key does not change during a share, so there is no forward secrecy. The server can see client IP addresses, IDs, and the size, count, and timing of ciphertexts. On-device storage is not encrypted. Display names are not identity verification; a signature shows only that the holder of the same key wrote the note.
+
+**日本語：** 公開する場合は、ログイン不要で公衆が読める場所に本版を掲載し、実際の公開日時、コミットID、公開版のSHA-256を記録する。SHA-256は内容の同一性確認に使えるが、単独では公開日時の証明にならない。公開記録は掲載後の別コミットで追記するため、その後のファイルのSHA-256は掲載時の値と一致しない。
+
+**English:** When published, this edition is posted at a publicly readable location without login, recording the actual release time, commit ID, and SHA-256 of the released file. SHA-256 checks content identity but does not alone prove publication time. The release record is added in a separate commit after posting, so the file's SHA-256 afterwards does not match the value at posting.
+
+| 記録項目 / Record field | v1.0 |
+|---|---|
+| 公開日時 / Public release time | （掲載後に記録 / to be recorded after posting） |
+| コミット / Commit | （掲載後に記録 / to be recorded after posting） |
+| 公開URL / Public URL | （掲載後に記録 / to be recorded after posting） |
+| SHA-256 | （掲載後に記録 / to be recorded after posting） |
+| 公開者 / Publisher | tarp.tokyo |
+| 文書ライセンス / Document license | TARP Tools License |
+
+## 14. ライセンスと知的財産 / License and intellectual property
+
+**日本語：** 本書およびTARP Memoの独自部分には、TARP Tools Licenseを指定する。具体的な適用条件は[利用規約](https://tools.tarp.tokyo/terms/)を参照する。React、Vite、Hono、zod、fractional-indexing、uqr その他の第三者ソフトウェアにはそれぞれのライセンスが適用され、本指定はそれらの条件を上書きしない。
+
+**English:** This document and the original portions of TARP Memo are designated under the TARP Tools License; consult the [terms](https://tools.tarp.tokyo/terms/) for applicable conditions. React, Vite, Hono, zod, fractional-indexing, uqr, and other third-party software remain subject to their respective licenses; this designation does not override those terms.
+
+## 15. 変更履歴 / Revision history
+
+| Version | Preparation date | Changes / 変更 |
+|---|---|---|
+| 1.0 | 2026-12-08 | 日英併記の防衛公開の初版。実施形態A〜E（実装）とF（提案）、検証、限界 / First bilingual defensive publication: Embodiments A–E (implemented) and F (proposed), verification, and limitations |

@@ -6,15 +6,15 @@
 | 項目 / Field | 内容 / Value |
 |---|---|
 | 文書ID / Document ID | TARP-MEMO-TD-001 |
-| 版 / Version | 1.10 — 防衛公開 / Defensive publication |
+| 版 / Version | 1.11 — 防衛公開 / Defensive publication |
 | 文書作成日 / Preparation date | 2026-12-08, Asia/Tokyo |
 | 著者・公開者 / Author and publisher | tarp.tokyo |
 | 文書ライセンス / Document license | TARP Tools License — https://tools.tarp.tokyo/terms/ |
-| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。v1.5：2026-12-08 17:21:58 JST（commit 93bda1e）。v1.6：2026-12-08 17:30:43 JST（commit 671c49b）。v1.7：2026-12-08 21:00:47 JST（commit 092929a）。v1.8：2026-12-08 21:25:07 JST（commit 1379d62）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). v1.5: 2026-12-08 17:21:58 JST (commit 93bda1e). v1.6: 2026-12-08 17:30:43 JST (commit 671c49b). v1.7: 2026-12-08 21:00:47 JST (commit 092929a). v1.8: 2026-12-08 21:25:07 JST (commit 1379d62). See Section 13 |
-| 本版の実際の公開日時 / Actual public release time of this version | 2026-12-08 22:04:12 JST（commit f84fe58）。第13節 / See Section 13 |
+| 前版の公開記録 / Prior release record | v1.0：2026-12-08 16:06:19 JST（commit 751747b）。v1.1：2026-12-08 16:24:35 JST（commit 8c417eb）。v1.2：2026-12-08 16:34:56 JST（commit 9f931fe）。v1.3：2026-12-08 16:54:52 JST（commit ed70ee5）。v1.4：2026-12-08 17:05:32 JST（commit 3ef903b）。v1.5：2026-12-08 17:21:58 JST（commit 93bda1e）。v1.6：2026-12-08 17:30:43 JST（commit 671c49b）。v1.7：2026-12-08 21:00:47 JST（commit 092929a）。v1.8：2026-12-08 21:25:07 JST（commit 1379d62）。v1.10：2026-12-08 22:04:12 JST（commit f84fe58）。第13節 / v1.0: 2026-12-08 16:06:19 JST (commit 751747b). v1.1: 2026-12-08 16:24:35 JST (commit 8c417eb). v1.2: 2026-12-08 16:34:56 JST (commit 9f931fe). v1.3: 2026-12-08 16:54:52 JST (commit ed70ee5). v1.4: 2026-12-08 17:05:32 JST (commit 3ef903b). v1.5: 2026-12-08 17:21:58 JST (commit 93bda1e). v1.6: 2026-12-08 17:30:43 JST (commit 671c49b). v1.7: 2026-12-08 21:00:47 JST (commit 092929a). v1.8: 2026-12-08 21:25:07 JST (commit 1379d62). v1.10: 2026-12-08 22:04:12 JST (commit f84fe58). See Section 13 |
+| 本版の実際の公開日時 / Actual public release time of this version | 第13節に記録 / Recorded in Section 13 |
 | 公開URL / Public URL | https://github.com/tarp-tokyo/spec/blob/main/tarp-memo.md |
 | 対象サービス / Service | TARP Memo — https://memo.tarp.tokyo/ |
-| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Aの集中モードはv1.7、OUTLINEのドラッグ＆ドロップ・書き方の選択・削除はv1.8、保留の印・手書き・画像はv1.10、Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5、古い追記の読み込みはv1.6）。実施形態Fは提案（子孫ごとの共有、v1.8）/ Embodiments A–E implemented and deployed (focus mode in A added in v1.7, outline drag and drop, writing styles and deletion in v1.8, hold marks, handwriting and images in v1.10, reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5, loading older notes in v1.6); Embodiment F proposed (sharing with descendants, v1.8) |
+| 実装状態 / Implementation status | 実施形態A〜E（実装・本番配信済み。Aの集中モードはv1.7、OUTLINEのドラッグ＆ドロップ・書き方の選択・削除はv1.8、保留の印・手書き・画像はv1.10、Dの形式の版による古いアプリの同期の拒否はv1.11、Cのリアクションと取り消しはv1.1、相手に見える既読はv1.2、メンバーを外す・招待の停止・以前のやり取りの読み戻しはv1.3、即時の合図はv1.4、プッシュ通知はv1.5、古い追記の読み込みはv1.6）。実施形態Fは提案（子孫ごとの共有、v1.8）/ Embodiments A–E implemented and deployed (focus mode in A added in v1.7, outline drag and drop, writing styles and deletion in v1.8, hold marks, handwriting and images in v1.10, refusing sync from outdated apps by format version in D in v1.11, reactions and retraction in C added in v1.1, read receipts visible to others in v1.2, member removal, invite suspension and restoring earlier conversations in v1.3, immediate hints in v1.4, push notifications in v1.5, loading older notes in v1.6); Embodiment F proposed (sharing with descendants, v1.8) |
 
 ## 1. 目的・範囲 / Purpose and scope
 
@@ -28,9 +28,9 @@
 
 ## 2. 由来と状態区分 / Provenance and status categories
 
-**日本語：** 本版は「TARP Memo 技術仕様書」0.24.0、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
+**日本語：** 本版は「TARP Memo 技術仕様書」0.24.1、実装設計書（カード共有・端末間同期・チャット付箋）、および2026-12-08までの実装と検証の記録に基づく。
 
-**English:** This edition is based on the "TARP Memo Technical Specification" 0.24.0, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
+**English:** This edition is based on the "TARP Memo Technical Specification" 0.24.1, the implementation design documents (card sharing, device sync, chat notes), and records of implementation and verification up to 2026-12-08.
 
 | 状態 / Status | 内容 / Content |
 |---|---|
@@ -371,6 +371,8 @@
 2. 届いたレコードを、base・手元・相手の三方向でマージする。カード本文が両方で変わったときは手元の本文を別の「競合の控え」カードとして残し、どちらの内容も失わない。本文以外の項目は更新時刻の新しい方を採る。編集は削除に勝つ。
 3. 共有の資格情報もレコードとして運ぶため、どの端末からでもカードの共有を続けられる。共有の項目のうち、共有サーバーから取れるもの（版の進み具合・参加人数・送信済みの追記・メンバー）は運ばず、各端末で取り直す。既読の位置は二台の大きい方を採る。チャットの表示名は更新時刻の新しい方を採る。
 4. 送信の前に文書を保存し、マージの後は文書を保存してから base を保存する。途中で止まっても、次回の差分計算で回復できる。
+5. 形式の版：カードに項目を足すと、その項目を知らない古いアプリは、受け取ったカードを知っている項目だけで組み直し、更新時刻を変えないまま送り返してしまう。受け取った新しいアプリは、相手がその項目を消したと解釈し、手書きや画像などが失われる。これを防ぐため、同期の要求にカードの形式の版を付け、サーバーは今の版より古い（版を付けない）要求を、内容を見ずに断る（HTTP 426）。断られたアプリは読み直しを案内する。カードに項目を足すたびに版を上げる。サーバーは暗号文を読めないが、版の比較だけで古いアプリによる上書きを止められる。
+6. 欠けた項目の復元：届いたカードと手元のカードのどちらについても、更新時刻が確認済みの値（base）と同じなのに base にある項目が欠けていれば、そのカードは編集されていないものとして、欠けた項目を base の値で埋めてからマージする。本当に項目を外した場合は編集によって更新時刻が進むため、埋め戻さない。送信の前にも手元の文書に同じ処理をし、古いアプリから更新した端末が欠けた値を送らないようにする。
 
 **English:**
 
@@ -378,6 +380,8 @@
 2. Incoming records are merged three ways: base, local, and remote. When a card's text changed on both sides, the local text is kept as a separate "conflict copy" card so neither is lost. Other fields take the side with the newer update time. An edit beats a deletion.
 3. Share credentials are carried as records, so sharing can continue from any device. Share fields obtainable from the share server (revision progress, participant count, sent notes, members) are not carried; each device fetches them again. The read position takes the larger of two devices; the chat display name takes the newer.
 4. The document is saved before sending; after merging, the document is saved before the base. If interrupted, the next difference computation recovers.
+5. Format version: when a field is added to cards, an older app that does not know it rebuilds received cards from the fields it knows and sends them back without changing the update time. A newer app receiving that interprets it as the other side having removed the field, and handwriting, images, and the like are lost. To prevent this, sync requests carry the card format version, and the server refuses requests older than the current version (or without one) without looking at the content (HTTP 426). A refused app asks the user to reload. The version is raised whenever a field is added to cards. The server cannot read the ciphertexts, yet comparing versions alone stops outdated apps from overwriting.
+6. Restoring dropped fields: for both incoming and local cards, if the update time equals that of the confirmed value (base) but a field present in base is missing, the card is treated as unedited and the missing fields are filled from base before merging. When a field is really removed, editing advances the update time, so it is not filled back. The same is applied to the local document before sending, so a device updated from an outdated app does not send the missing values.
 
 ## 10. 実施形態E：無限のボードの表示（実装） / Embodiment E: displaying an unbounded board (implemented)
 
@@ -445,6 +449,7 @@
 - 集中モード（v1.7）：チャット付箋と普通のカードを集中モードで開けること、広い画面では中央に開いて周りが暗くなり、狭い画面では画面いっぱいに近い大きさになること、Escで編集だけを終え、もう一度で閉じること、再読み込みの後も同じカードが集中モードで開き、チャットの入力欄に入力できること。
 - OUTLINEの移動・書き方・削除（v1.8）：行の上側・下側・真ん中に落とすと前・後・子の末尾に入り、子のある行の下側では最初の子になること、子孫ごと移って座標が変わらないこと、自分と子孫には落とせず同じ位置では何もしないこと、つまみの矢印キーで元の並びに戻せること、アウトライナー式でEnterが次の項目を作り、空の項目のEnterで上の階層へ、Backspaceで削除して前の項目へ移ること、メモ式ではEnterで本文へ移ること、子のある項目の削除で確認が出ること。
 - 保留の印・手書き・画像（v1.10）：保留の印と手書きと画像の参照が保存・読み直し・端末間同期のマージで保たれ、壊れた手書きや画像の参照があってもカードごとは捨てないこと、同じ内容を書き込んでも文書が変わらないこと、点の数と画像の枚数の上限、ペンを使った後は指で書かないこと、画像が再読み込みの後も表示され、説明の入力・並べ替え・取り外しができること、手元にない画像が「この端末にない画像」と表示されること、JSONの書き出しに画像が含まれ、参照していない画像と画像でない data URL を読み込まないこと。
+- 形式の版（v1.11）：版を付けない同期の要求をサーバーが426で断り、今の版の要求は受け付けること、更新時刻が同じまま手書きと画像が欠けて届いたカードで手書きと画像が保たれること、更新時刻が進んだ取り外しは反映されること、手元の文書で欠けた項目が確認済みの値から戻ること。
 - 同期：二台での双方向の反映、両方での本文の変更が競合の控えとして残ること、外した端末が同期できないこと、DBに平文がないこと。
 
 **English:** The following were verified by automated tests (including integration tests with in-memory SQLite and the real API), manual checks in two browsers, and a round trip against the production API:
@@ -461,6 +466,7 @@
 - Focus mode (v1.7): chat notes and ordinary cards open in focus mode; on wide screens it opens centred with the surroundings dimmed, and on narrow screens it nearly fills the screen; Escape ends editing first and closes on a second press; after reloading, the same card opens in focus mode again and the chat input accepts text.
 - Outline moves, writing styles, and deletion (v1.8): dropping on the upper, lower, or middle part of a row places the item before, after, or as the last child, and below a row with children as its first child; descendants move along and coordinates do not change; dropping on oneself or descendants is refused and the current position does nothing; the grip's arrow keys restore the original order; in outliner style Enter creates the next item, Enter on an empty item moves it up a level and Backspace removes it and moves to the previous item; in memo style Enter moves to the body; deleting an item with children asks for confirmation.
 - Hold marks, handwriting, and images (v1.10): hold marks, handwriting, and image references survive saving, reloading, and device-sync merging; broken handwriting or image references do not discard the card; writing the same content does not change the document; the limits on points and images; after pen use, fingers do not draw; images show after reload and their description, order, and removal can be edited; an image missing on the device is shown as such; JSON export includes images, and unreferenced images and non-image data URLs are not imported.
+- Format version (v1.11): the server refuses sync requests without a version with 426 and accepts requests with the current version; a card arriving with the same update time but without handwriting and images keeps them; a removal with an advanced update time is applied; fields missing in the local document are restored from the confirmed value.
 - Sync: changes flow both ways between two devices; text changed on both sides is kept as a conflict copy; a removed device can no longer sync; no plaintext in the database.
 
 ## 13. 限界と公開記録 / Limitations and publication record
@@ -532,6 +538,7 @@
 
 | Version | Preparation date | Changes / 変更 |
 |---|---|---|
+| 1.11 | 2026-12-08 | 実施形態Dの9.3に5（形式の版による古いアプリの同期の拒否）と6（欠けた項目の復元）を追加して実装済みとし、検証に追記 / Added items 5 (refusing sync from outdated apps by format version) and 6 (restoring dropped fields) to 9.3 of Embodiment D as implemented, and extended verification |
 | 1.10 | 2026-12-08 | 実施形態Aに8（保留の印）・9（手書き）・10（画像）を追加して実装済みとし、データモデル・限界・検証に追記。1.9は公開していない / Added items 8 (hold mark), 9 (handwriting) and 10 (images) to Embodiment A as implemented, and extended the data model, limitations, and verification. 1.9 was not published |
 | 1.8 | 2026-12-08 | 実施形態Aに6（OUTLINEのドラッグ＆ドロップ）と7（書き方の選択と削除）を追加して実装済みとし、実施形態Fに11.1（子孫ごとの共有）を提案として追加。検証に追記 / Added items 6 (outline drag and drop) and 7 (writing styles and deletion) to Embodiment A as implemented, added 11.1 (sharing with descendants) to Embodiment F as a proposal, and extended verification |
 | 1.7 | 2026-12-08 | 実施形態Aに5（1枚のカードを中央に大きく開き、開いているカードを端末に覚える集中モード）を追加して実装済みとし、検証に追記 / Added item 5 to Embodiment A (focus mode, which opens one card large in the centre and remembers the open card on the device) as implemented, and extended verification |
